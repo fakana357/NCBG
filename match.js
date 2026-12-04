@@ -1,6 +1,7 @@
 // One match = one worker thread with its own copy of the game engine.
 'use strict';
 const { parentPort, workerData } = require('worker_threads');
+globalThis.NCBG_BOOST = true;
 require('./engine.js');
 const B = globalThis.BG;
 const BOT_NAMES = require('./botnames.js');
@@ -119,6 +120,8 @@ function act(p, a) {
     case 'upgrade': return B.actUpgrade(p);
     case 'refresh': return B.actRefresh(p);
     case 'freeze': return B.actFreeze(p);
+    case 'buyBoost': return B.actBuyBoost(p, a.i);
+    case 'useBoost': return B.actUseBoost(p, a.i, findUid(p, a.tg));
     case 'pick': {
       const it = p.pending[0]; if (!it || !it.opts.includes(a.id)) return false;
       if (it.type === 'perk') { if (!B.actPickPerk(p, a.id)) return false; p.pending.shift(); return true; }

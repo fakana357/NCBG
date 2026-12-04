@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Night City Battlegrounds</title>
+<script>document.documentElement.classList.add("t3d");window.NCBG_BOOST=true</script><title>Night City Battlegrounds</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Pirata+One&family=Anton&family=Permanent+Marker&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>:root{--fd:'Orbitron','Rajdhani','Segoe UI',system-ui,sans-serif;--bg:#06060c;--panel:#0d0d18;--panel2:#141426;--y:#f3e600;--c:#02d7f2;--r:#ff003c;--g:#39ff88;--txt:#e8ecf5;--dim:#7d849b;--cw:90px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1680,6 +1680,42 @@ html.has-bgfx .screen:not(#menu){background:
 #online .on-box>.mbtn:first-of-type,#online .mbtns>.mbtn:first-of-type{color:var(--ny)!important}
 #online .on-box>.mbtn:first-of-type::before,#online .on-box>.mbtn:first-of-type::after,#online .mbtns>.mbtn:first-of-type::before,#online .mbtns>.mbtn:first-of-type::after{opacity:1}
 
+/* ---------- phones (portrait): top bar fits in one aligned row, bottom panel in two lines ---------- */
+@media (max-width:760px) and (orientation:portrait){
+  #tavbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;padding:5px 6px!important;overflow:hidden;height:auto!important;min-height:0!important}
+  #tavbar>*{flex:none!important;margin:0!important}
+  #tavbar .tribechips{display:none!important}
+  #tierBadge{height:36px!important;display:flex!important;align-items:center;font-size:13px!important;padding:0 10px 0 8px!important;line-height:1!important;white-space:nowrap}
+  #tavbar .tbtn{height:36px!important;min-height:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:4px;padding:0 9px!important;font-size:18px!important;line-height:1!important;width:auto!important}
+  #tavbar .tbtn.tav{width:54px!important;min-width:0!important;padding:0 4px!important;font-size:17px!important}
+  #tavbar #bFrz{width:42px!important}
+  #tavbar #bLib,#tavbar #bRules,#tavbar #bQuit,#tavbar #bChat{width:29px!important;min-width:29px!important;padding:0!important;font-size:14px!important}
+  #tavbar .anomchip{flex:none!important;width:29px!important;min-width:0!important;max-width:none!important;height:36px;font-size:0!important;padding:0!important;margin:0!important;overflow:hidden;color:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,42,138,.6)!important;background:rgba(255,0,140,.2)!important}
+  #tavbar .anomchip::before{left:50%!important;top:50%!important;width:10px!important;height:10px!important;margin:-5px 0 0 -5px!important}
+
+  #bottom{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:136px auto auto!important;flex:0 0 auto!important;height:auto!important;max-height:none!important;min-height:0!important;grid-template-areas:"hand" "hero" "side"!important;gap:6px!important;padding:4px 6px 6px!important;flex-wrap:nowrap!important}
+  #bottom>#handWrap{grid-area:hand!important;position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;min-height:0;height:auto!important;max-height:none!important;align-self:stretch!important}
+  #bottom>#heroBox{grid-area:hero!important;justify-self:stretch!important;margin:0!important;height:auto!important;width:auto!important;max-width:none!important;min-height:66px;padding:6px 8px!important;display:flex!important;flex-direction:row!important;align-items:center!important}
+  #heroBox .hrow{flex:1 1 auto!important;min-width:0;align-items:center!important;gap:10px!important}
+  #heroBox .hmeta{flex:1 1 auto;min-width:0}
+  #heroBox .hmeta{display:flex!important;flex-direction:column!important;gap:4px!important;justify-content:center}
+  #heroBox .hname{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none!important;width:auto!important;position:static!important;transform:none!important;margin:0!important;line-height:1.1!important}
+  #powerBtn{width:100%!important;max-width:none!important;min-height:44px}
+  #powerBtn .pn>span{font-size:14px!important}
+  #powerBtn .ptx{font-size:12.5px!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip!important;line-height:1.2!important}
+  #implants{flex:none}
+  #bottom>#side{grid-area:side!important;justify-self:stretch!important;margin:0!important;height:auto!important;width:auto!important;max-width:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:6px 8px!important;min-height:60px}
+  #gold{flex:none!important;font-size:22px!important}
+  #endBtn{flex:1 1 auto!important;height:50px!important;font-size:21px!important;max-width:none!important;width:auto!important}
+}
+
+/* phones: the counters sit at the start of the gold / END TURN row */
+@media (max-width:760px) and (orientation:portrait){
+  #bottom{grid-template-columns:auto 1fr!important;grid-template-areas:"hand hand" "hero hero" "cnt side"!important}
+  #bottom>#counters{grid-area:cnt!important;position:static!important;height:auto!important;margin:0!important;align-self:stretch!important;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  #bottom>#counters:empty{display:none}
+}
+
 /* =====================================================================
    CARD FINISH — material, living art window, glossy stats, tier prestige,
    animated light, holographic golden foil
@@ -1783,6 +1819,146 @@ html.has-bgfx .screen:not(#menu){background:
 /* cards sit above the table */
 .card:not(.dragghost){box-shadow:0 .45em .9em rgba(0,0,0,.45)}
 #hand>.card{box-shadow:0 .3em .8em rgba(0,0,0,.5)}
+
+.c3-shadow,.c3-back,.c3-rim,.c3-f{display:none}
+.qhack>.qt{display:none}
+</style><style>/* =====================================================================
+   3D TABLE PREVIEW (html.t3d only)
+   ===================================================================== */
+@property --ix{syntax:'<number>';inherits:false;initial-value:0}
+@property --iy{syntax:'<number>';inherits:false;initial-value:0}
+@property --l{syntax:'<number>';inherits:true;initial-value:10}
+@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* ---------- scene ---------- */
+html.t3d #main{perspective:1300px;perspective-origin:50% 20%}
+html.t3d #shop,html.t3d #board{transform:none!important}
+html.t3d #shop,html.t3d #board{perspective:950px;perspective-origin:50% 30%}
+html.t3d #hand{perspective:900px;perspective-origin:50% 0}
+html.t3d #duel{perspective:1300px;perspective-origin:50% 45%}
+html.t3d #board{background:
+   radial-gradient(ellipse 70% 90% at 50% 50%,rgba(94,246,255,.10),transparent 70%),
+   linear-gradient(rgba(94,246,255,.07) 1px,transparent 1px) 0 0/100% 34px,
+   linear-gradient(90deg,rgba(94,246,255,.07) 1px,transparent 1px) 0 0/34px 100%,
+   linear-gradient(180deg,rgba(6,30,36,.55),rgba(4,16,22,.7))!important}
+
+/* ---------- the card as a 3D object ---------- */
+html.t3d{--dgx:0;--dgy:0}
+html.t3d .card:not(.spell):not(.ware){--rr:calc(var(--cw) * .045);transform-style:preserve-3d;
+  --tx:calc(var(--rx,0) + var(--ix) + var(--dgx));--ty:calc(var(--ry,0) + var(--iy) + var(--dgy));
+  transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg));
+  animation:idle3 7s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -1.6s);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1),--l .35s cubic-bezier(.2,.8,.3,1),filter .2s}
+@keyframes idle3{0%{--ix:-2.2;--iy:3}35%{--ix:1.6;--iy:-1.5}70%{--ix:2.4;--iy:2.2}100%{--ix:-1;--iy:-3}}
+html.t3d .card.tilt:not(.spell):not(.ware){--l:44;transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--tx) * 1.35deg)) rotateY(calc(var(--ty) * 1.35deg));transition:transform .08s linear,--l .35s cubic-bezier(.2,.8,.3,1)}
+html.t3d .row>.card:hover{--l:44}
+html.t3d #hand>.card{--l:4}
+html.t3d #hand>.card:hover{--l:30}
+html.t3d .card.dragging{--l:0}
+html.t3d #duel .dcard{--l:30;animation:none}
+html.t3d .card{box-shadow:none!important}
+
+/* body: rounded like a playing card, no clipping so the layers can stand off it */
+html.t3d .card:not(.spell):not(.ware) .cb{clip-path:none!important;overflow:visible!important;transform-style:preserve-3d}
+html.t3d .card:not(.spell):not(.ware)>.fx-frame{transform:translateZ(1px)}
+html.t3d .card:not(.spell):not(.ware)>.tcorner{transform:translateZ(2px)}
+html.t3d .card .cb>.cfx-sheen{display:none!important}
+
+/* shadow on the table: grows and softens as the card rises */
+html.t3d .card:not(.spell):not(.ware)>.c3-shadow{display:block;position:absolute;left:4%;right:4%;top:6%;bottom:-2%;pointer-events:none;
+  transform:translateZ(calc(var(--l) * -1px - 4px)) translate(calc(var(--ty) * -1.2px + var(--l) * .12px),calc(var(--tx) * 1.2px + var(--l) * .35px)) scale(calc(1 + var(--l) * .006));
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,.45) 45%,transparent 72%);opacity:calc(1 - var(--l) * .009)}
+
+/* ---------- layered face: every plate floats at its own height ---------- */
+html.t3d .card:not(.spell):not(.ware) .cs,html.t3d .card .cimg{transform:translateZ(0);box-shadow:inset 0 .35em .6em rgba(0,0,0,.65),inset 0 -.25em .5em rgba(0,0,0,.5)!important}
+html.t3d .card .ch{transform:translateZ(10px);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%);box-shadow:0 .25em .45em rgba(0,0,0,.55)}
+html.t3d .card .ck{transform:translateZ(6px)}
+html.t3d .card .cx{transform:translateZ(7px);box-shadow:0 .2em .5em rgba(0,0,0,.45)}
+html.t3d .card .hum{transform:translateZ(8px)}
+html.t3d .card .cf{transform:translateZ(12px);transform-style:preserve-3d;box-shadow:0 -.2em .45em rgba(0,0,0,.5)}
+html.t3d .card .cf .atk,html.t3d .card .cf .hp{transform:translateZ(9px)}
+html.t3d .card .bdgs{transform:translateZ(26px)}
+/* the art window stays clean for future art */
+html.t3d .card .cs .css,html.t3d .card .cs .csr,html.t3d .card .cs::before,html.t3d .card .cs::after{display:none!important}
+html.t3d .card .csg{animation:none!important;transform:none!important;text-shadow:none!important;filter:none!important}
+
+/* ---------- light on the plates: specular hot-spot + holographic foil that moves with tilt ---------- */
+html.t3d .card .c3-f{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;mix-blend-mode:color-dodge;
+  --m:max(var(--tx),calc(var(--tx) * -1),var(--ty),calc(var(--ty) * -1));
+  background:
+    radial-gradient(circle at calc(50% + var(--ty) * 5%) calc(50% - var(--tx) * 9%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
+    linear-gradient(calc(110deg + var(--ty) * 5deg),transparent 18%,rgba(255,0,140,.32) 32%,rgba(255,230,0,.28) 43%,rgba(0,255,190,.28) 54%,rgba(80,120,255,.32) 66%,transparent 80%) calc(50% + var(--ty) * 4%) calc(50% + var(--tx) * 4%)/260% 260%,
+    repeating-linear-gradient(calc(60deg + var(--ty) * 3deg),rgba(255,255,255,.05) 0 2px,transparent 2px 6px);
+  opacity:calc(.12 + var(--m) * .045)}
+html.t3d .card.f-ARA .c3-f,html.t3d .card.f-BIO .c3-f{mix-blend-mode:soft-light;opacity:calc(.25 + var(--m) * .05)}
+html.t3d .card.golden .c3-f{opacity:calc(.35 + var(--m) * .05)}
+html.t3d .card .ch,html.t3d .card .cx,html.t3d .card .cf{position:relative}
+
+/* Bodyguard: a steel aegis frame standing behind the card, energy running along its edge */
+html.t3d .card.taunt::before{display:none!important}
+html.t3d .card.taunt>.fx-taunt{display:block!important;inset:-.55em -.55em -.55em!important;border-radius:2px;clip-path:none!important;transform:translateZ(-7px);pointer-events:none;
+  background:conic-gradient(from calc(var(--ty) * 8deg + var(--ra)),#e9eef8,#7b8598 12%,#2b313d 25%,#aeb8cc 38%,#5ef6ff 44%,#aeb8cc 50%,#2b313d 62%,#7b8598 75%,#e9eef8 88%,#7b8598)!important;
+  padding:.38em;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 .35em rgba(94,246,255,.55));animation:rimRun 6s linear infinite}
+html.t3d .card.taunt>.fx-taunt::before,html.t3d .card.taunt>.fx-taunt::after{display:none!important}
+  background:linear-gradient(180deg,#aeb8cc,#3a414f);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);box-shadow:inset 0 -2px 0 #5ef6ff}
+
+/* the ghost under your finger keeps the look */
+html.t3d .dragghost{--l:0;animation:none!important}
+
+/* phones: lighter idle sway */
+@media (max-width:760px){@keyframes idle3{0%{--ix:-1.4;--iy:2}50%{--ix:1.2;--iy:-1.2}100%{--ix:-.6;--iy:-2}}}
+
+/* =================== QUICKHACK: breach terminal =================== */
+html.t3d .card.qhack{width:var(--cw)!important;height:calc(var(--cw) * 1.45)!important;background:none!important;filter:none}
+html.t3d .card.qhack>.qh-legs,html.t3d .card.qhack>.qh-pkg{display:none!important}
+html.t3d .card.qhack>.qt{display:flex;flex-direction:column;position:absolute;inset:0;background:#020a08;box-shadow:inset 0 0 0 2px #39ff88,0 .5em 1em rgba(0,0,0,.5);font-size:calc(var(--cw) * .075);overflow:hidden;color:#39ff88;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+html.t3d .card.qhack>.qt::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.qt-top{flex:none;display:flex;align-items:stretch;justify-content:space-between;height:2.3em;background:#39ff88;color:#020a08;font:800 .82em 'Orbitron',var(--fd);letter-spacing:.1em}
+.qt-top>span{display:flex;align-items:center;padding-left:.7em}
+.qt-cost{display:flex;align-items:center;justify-content:center;min-width:2.3em;font:900 1.35em 'Orbitron',var(--fd);background:#020a08;color:#39ff88;box-shadow:inset 0 0 0 2px #39ff88}
+.qt-grid{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:.25em;margin:.7em .7em 0;font:700 .78em 'Courier New',monospace;text-align:center}
+.qt-grid span{padding:.2em 0;box-shadow:inset 0 0 0 1px rgba(57,255,136,.28)}
+.qt-grid span.h{background:rgba(57,255,136,.9);color:#020a08;animation:qtH 2.4s steps(1,end) infinite}
+.qt-grid span:nth-child(3n).h{animation-delay:-.8s}
+@keyframes qtH{50%{background:rgba(57,255,136,.25);color:#39ff88}}
+.qt-name{flex:none;margin:.7em .7em .25em;font:700 1.05em 'Courier New',monospace;color:#39ff88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-name::before{content:'> '}
+.qt-text{flex:1;margin:0 .7em .6em;font:600 .92em 'Courier New',monospace;line-height:1.28;color:#c8ffe0;overflow:hidden}
+.qt-text b,.qt-text .kw{color:#39ff88}
+.qt-cur{display:inline-block;width:.55em;height:1em;margin-left:.2em;vertical-align:-.12em;background:#39ff88;animation:qtC 1s steps(1,end) infinite}
+@keyframes qtC{50%{opacity:0}}
+html.t3d .card.qhack.dear>.qt{filter:saturate(.3) brightness(.6)}
+html.t3d .card.qhack:hover>.qt{box-shadow:inset 0 0 0 2px #b6ffd5,0 0 1.2em rgba(57,255,136,.45)}
+
+/* =================== BOOSTER: stim vial =================== */
+.card.boost{position:relative;width:var(--cw);height:calc(var(--cw) * 1.45);flex:none;cursor:grab;touch-action:none;font-size:calc(var(--cw) * .075)}
+.card.boost .bo{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(165deg,rgba(182,255,58,.16),rgba(8,14,4,.97) 42%),#070c04;box-shadow:inset 0 0 0 2px #b6ff3a,0 .5em 1em rgba(0,0,0,.5);
+  clip-path:polygon(32% 0,68% 0,70% 2.2%,100% 2.2%,100% 100%,0 100%,0 2.2%,30% 2.2%)}
+.card.boost .bo::before{content:'';position:absolute;left:32%;right:32%;top:0;height:3.5%;background:#b6ff3a}
+.bo-cost{position:absolute;top:.75em;left:.6em;z-index:2;min-width:1.9em;height:1.9em;padding:0 .35em;display:flex;align-items:center;justify-content:center;font:900 1.05em 'Orbitron',var(--fd);color:#140f00;
+  background:linear-gradient(180deg,#ffe066,#f3b800);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 .15em .3em rgba(0,0,0,.5)}
+.card.boost.free .bo-cost{background:linear-gradient(180deg,#c9ff7a,#7bdc12);font-size:.8em;letter-spacing:.06em}
+.bo-win{position:relative;flex:none;height:38%;margin:2.6em .8em 0;border-radius:999px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--lq) 30%,transparent),rgba(8,14,6,.92) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lq) 70%,transparent),inset 0 .4em .8em rgba(0,0,0,.6)}
+.bo-win::before{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,color-mix(in srgb,var(--lq) 60%,transparent),color-mix(in srgb,var(--lq) 35%,#000));animation:boLvl 3.4s ease-in-out infinite}
+.bo-win::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.7) 0 .08em,transparent .12em) 30% 80%/100% 100% no-repeat,radial-gradient(circle,rgba(255,255,255,.6) 0 .06em,transparent .1em) 62% 90%/100% 100% no-repeat,radial-gradient(circle,rgba(255,255,255,.6) 0 .07em,transparent .11em) 48% 70%/100% 100% no-repeat;animation:boBub 2.6s linear infinite}
+@keyframes boLvl{50%{height:42%}}
+@keyframes boBub{to{background-position:30% 30%,62% 40%,48% 15%}}
+.bo-cap{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0));border-right:1px solid rgba(182,255,58,.35);z-index:1}
+.bo-sym{position:relative;z-index:2;font-size:2.3em;color:#fff;text-shadow:0 0 .3em var(--lq),0 0 .8em var(--lq)}
+.bo-name{flex:none;margin:.7em .8em .1em;font:800 1.05em 'Orbitron',var(--fd);letter-spacing:.03em;color:#fff;line-height:1.1}
+.bo-type{flex:none;margin:0 .8em .35em;font:700 .62em 'Orbitron',var(--fd);letter-spacing:.16em;color:#b6ff3a}
+.bo-text{flex:1;margin:0 .8em;font-weight:600;font-size:.9em;line-height:1.22;color:#e6f3d8;overflow:hidden}
+.bo-dose{flex:none;height:.45em;margin:.3em .8em .7em;background:repeating-linear-gradient(90deg,#b6ff3a 0 .9em,transparent .9em 1.3em);opacity:.5}
+.card.boost.dear .bo{filter:saturate(.3) brightness(.6)}
+.card.boost:hover .bo{box-shadow:inset 0 0 0 2px #e6ffb8,0 0 1.2em rgba(182,255,58,.45)}
+/* boosted minions */
+.card .ck .bst{display:inline-block;margin-left:.35em;padding:0 .35em;font:800 .78em 'Orbitron',var(--fd);letter-spacing:.06em;color:#0b1404;background:#b6ff3a;box-shadow:0 0 .4em rgba(182,255,58,.7);vertical-align:.05em}
+html.t3d .card.boosted .c3-shadow{background:radial-gradient(ellipse at 50% 50%,rgba(182,255,58,.45),rgba(0,0,0,.45) 45%,transparent 72%)}
+html.t3d .card.f-ARA .c3-f,html.t3d .card.f-BIO .c3-f{display:none!important}
 </style></head><body>
 <div id="menu" class="screen hidden"><div class="mpanel"><div class="mlogo"><span class="m1" data-t="NIGHT CITY">NIGHT CITY</span><span class="m2"><i>B</i><i>A</i><i>T</i><i>T</i><i>L</i><i>E</i><i>G</i><i>R</i><i>O</i><i>U</i><i>N</i><i>D</i><i>S</i></span></div><div class="mbtns"><div class="mdiff" id="mDiff"><button data-d="0">NORMAL</button><button data-d="1">HARD</button><button data-d="2">VERY HARD</button></div><button class="mbtn" id="mPlay">PLAY</button><button class="mbtn mini hidden" id="mBots">PLAY WITH BOTS</button><div class="botpanel hidden" id="botPanel"><button class="mbtn" id="mBotGo">START</button></div><button class="mbtn sec" id="mTut">TUTORIAL</button><button class="mbtn sec" id="mLib">LIBRARY</button><button class="mbtn sec" id="mRules">HOW TO PLAY</button></div></div></div>
 <div id="library" class="screen hidden"></div>
@@ -1866,6 +2042,7 @@ function makeMinion(id, golden) {
 }
 function makeSpell(id) { return { uid: UID++, kind: 'spell', id }; }
 function makeWare(id) { return { uid: UID++, kind: 'ware', id }; }
+function makeBoost(id) { return { uid: UID++, kind: 'boost', id }; }
 // ---- effect scaling: permanent repeating gains x Tavern Tier, everything else x Tier x Turn ----
 let CUR_CS = null;
 function ownerOf(m) {
@@ -2411,6 +2588,62 @@ S('sp_blackwall', 'Blackwall Breach', 6, 8, 'Next combat: a rogue AI takes over 
 S('sp_collapse', 'System Collapse', 6, 9, 'Next combat: the enemy minion with the highest Attack is erased: destroyed before the fight and removed from their board forever.', { cast: p => p.hacks.push('collapse') });
 function turncoat(cs, t) { if (!t || t.turncoat) return; if (!t.psycho) { t.psycho = true; t.atk *= 2; } t.turncoat = true; }
 const kOne = p => p ? (p.tier || 1) * Math.max(1, (G && G.turn) || 1) : 1;
+// ---------------- BOOSTERS: stims, drinks and meds. Only help your side, never cost Humanity. ----------------
+// Off unless the page turns them on (preview build).
+const BOOST_ON = () => !!root.NCBG_BOOST;
+const BOOSTS = {}; const BOOST_LIST = [];
+function Bo(id, name, tier, cost, dur, text, o) { const b = Object.assign({ id, name, tier, cost, dur, text, kind: 'boost' }, o); BOOSTS[id] = b; BOOST_LIST.push(b); }
+// next-combat effect on one minion (n = how many combats it lasts)
+const nx = (m, a, h, kw, n) => { const e = m.nx || (m.nx = { a: 0, h: 0, kw: [], n: 0 }); e.a += a || 0; e.h += h || 0; for (const k of (kw || [])) if (!e.kw.includes(k)) e.kw.push(k); e.n = Math.max(e.n, n || 1); };
+const bfx = (p, a, h, kw, n) => { (p.bfx || (p.bfx = [])).push({ a: a || 0, h: h || 0, kw: kw || [], n: n || 1 }); };
+const T1 = { target: true };
+Bo('b_bounce', 'Bounce Back', 1, 1, 'Next combat', k => `Give a minion +${3 * k} Health for the next combat.`, Object.assign({ use: (p, m) => nx(m, 0, 3 * kOne(p)) }, T1));
+Bo('b_maxdoc', 'MaxDoc Mk.1', 1, 1, 'Next combat', 'Give a minion Barrier for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['shield']) }, T1));
+Bo('b_beer', 'Synth Beer', 1, 1, 'Permanent', (k, t) => `Give a minion +${t}/+${t}.`, Object.assign({ use: (p, m) => buff(m, p.tier, p.tier) }, T1));
+Bo('b_stim', 'Stim Shot', 1, 2, 'Next combat', 'Give a minion Overclock (attacks twice) for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['windfury']) }, T1));
+Bo('b_cola', 'Nicola Classic', 1, 1, 'Next combat', k => `Give your minions +${k} Health for the next combat.`, { use: p => bfx(p, 0, kOne(p)) });
+Bo('b_monkey', 'Spunky Monkey', 1, 1, 'Next turn', 'Gain 2 extra €$ next turn.', { use: p => { p.nextGold = (p.nextGold || 0) + 2; } });
+Bo('b_blacklace', 'Black Lace', 2, 2, 'Next combat', k => `Give a minion +${3 * k} Attack and Kerenzikov for the next combat.`, Object.assign({ use: (p, m) => nx(m, 3 * kOne(p), 0, ['first']) }, T1));
+Bo('b_glitter', 'Glitter', 2, 2, 'Next combat', k => `Give a minion Optical Camo and +${k}/+${k} for the next combat.`, Object.assign({ use: (p, m) => nx(m, kOne(p), kOne(p), ['stealth']) }, T1));
+Bo('b_immuno', 'Immunosuppressant', 2, 2, 'Permanent', 'Give a minion +2 Humanity, so it can carry more Cyberware.', Object.assign({ use: (p, m) => { m.humMod = (m.humMod || 0) + 2; } }, T1));
+Bo('b_clot', 'Rapid Clot', 2, 2, 'Next combat', 'Give a minion Reboot for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['reborn']) }, T1));
+Bo('b_chroma', 'Chromanticore', 2, 2, 'Next combat', k => `Give your minions +${k} Attack for the next combat.`, { use: p => bfx(p, kOne(p), 0) });
+Bo('b_ramjolt', 'RAM Jolt', 2, 1, 'This turn', 'Gain 2 RAM this turn.', { use: p => { p.ram += 2; } });
+Bo('b_neuro', 'Neuroblocker', 3, 2, 'Next combat', 'Next combat, a minion takes only half damage from every hit.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['subderm']) }, T1));
+Bo('b_toxin', 'Neurotoxin Coat', 3, 2, 'Next combat', 'Give a minion Venom for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['venom']) }, T1));
+Bo('b_adren', 'Adrenaline Shot', 3, 3, 'Next 2 combats', k => `Give a minion +${2 * k}/+${2 * k} for the next 2 combats.`, Object.assign({ use: (p, m) => nx(m, 2 * kOne(p), 2 * kOne(p), [], 2) }, T1));
+Bo('b_healthb', 'Health Booster', 3, 2, 'Permanent', (k, t) => `Give a minion +${3 * t} Health.`, Object.assign({ use: (p, m) => buff(m, 0, 3 * p.tier) }, T1));
+Bo('b_party', 'Party Pack', 3, 3, 'Next combat', k => `Give your minions +${k}/+${k} for the next combat.`, { use: p => bfx(p, kOne(p), kOne(p)) });
+Bo('b_oxy', 'Oxy-Tabs', 3, 2, 'Next combat', 'If you lose your next combat, your hero takes half damage.', { use: p => { p.halfNext = true; } });
+Bo('b_smash', 'Gorilla Juice', 4, 3, 'Next combat', k => `Give a minion Smash and +${2 * k} Attack for the next combat.`, Object.assign({ use: (p, m) => nx(m, 2 * kOne(p), 0, ['smash']) }, T1));
+Bo('b_berserk', 'Berserk Serum', 4, 3, 'Next combat', k => `Give a minion Cleave and +${k}/+${k} for the next combat.`, Object.assign({ use: (p, m) => nx(m, kOne(p), kOne(p), ['cleave']) }, T1));
+Bo('b_nanogel', 'Nano-Repair Gel', 4, 3, 'Permanent', (k, t) => `Give a minion +${t}/+${2 * t}.`, Object.assign({ use: (p, m) => buff(m, p.tier, 2 * p.tier) }, T1));
+Bo('b_focus', 'Focus Tabs', 4, 3, 'Next combat', 'Your minions have Kerenzikov for the next combat.', { use: p => bfx(p, 0, 0, ['first']) });
+Bo('b_synth', 'Synthcoke', 5, 3, 'Next combat', k => `Give a minion +${5 * k} Attack for the next combat.`, Object.assign({ use: (p, m) => nx(m, 5 * kOne(p), 0) }, T1));
+Bo('b_rations', 'Gang Rations', 5, 4, 'Permanent', (k, t) => `Give your minions +${t}/+${t}.`, { use: p => p.board.forEach(x => buff(x, p.tier, p.tier)) });
+Bo('b_trauma', 'Trauma Kit', 6, 4, 'Next 3 combats', k => `Give your minions +${k}/+${k} for the next 3 combats.`, { use: p => bfx(p, kOne(p), kOne(p), [], 3) });
+function randomBoostId(p) { return pick(BOOST_LIST.filter(b => b.tier <= p.tier)).id; }
+function boostCost(p, b) { return p && p.boostFree ? 0 : BOOSTS[b.id].cost; }
+function actBuyBoost(p, i) {
+  i = i || 0; const b = (p.shopBoosts || [])[i]; if (!b || p.hand.length >= HAND_MAX) return false;
+  const c = boostCost(p, b); if (p.gold < c) return false;
+  p.gold -= c; p.spent += c; if (c) qProg(p, 'spend', c); if (p.boostFree) p.boostFree = false;
+  p.shopBoosts.splice(i, 1); p.hand.push(b); ev(p, 'bboost', b.id); return true;
+}
+function actUseBoost(p, hIdx, target) {
+  const it = p.hand[hIdx]; if (!it || it.kind !== 'boost') return false;
+  const d = BOOSTS[it.id];
+  if (d.target) { if (!target || !p.board.includes(target)) { if (!p.board.length) return false; target = topBy(p.board, x => x.atk + x.hp); } }
+  p.hand.splice(hIdx, 1); ev(p, 'boost', it.id);
+  d.use(p, target); return true;
+}
+// after a fight, timed Booster effects tick down
+function tickBoosts(p) {
+  for (const m of p.board) if (m.nx) { m.nx.n--; if (m.nx.n <= 0) delete m.nx; }
+  if (p.bfx) { p.bfx.forEach(f => f.n--); p.bfx = p.bfx.filter(f => f.n > 0); }
+  p.halfNext = false;
+}
+
 const topBy = (l, f) => l.length ? l.reduce((a, b) => f(b) > f(a) ? b : a) : null;
 const HACKS = {
   ping: (cs, side) => cs.allies(1 - side).forEach(t => { t.stealth = false; }),
@@ -2920,7 +3153,7 @@ function drawMinion(p) {
   for (const c of cands) { r -= w(c); if (r < 0) { G.pool[c.id]--; const m = makeMinion(c.id); const tb = Math.floor(1.5 * (p.tier - 1)) + (p.hero.id === 'hands' ? 1 : 0) + (anom('an_heatwave') ? p.tier : 0); buff(m, p.tavBuff.a + tb, p.tavBuff.h + tb); return m; } }
   return null;
 }
-function rollOffers(mk) { const r = Math.random(); const n = r < .1 ? 3 : r < .35 ? 2 : 1; return Array.from({ length: n }, mk); }
+function rollOffers(mk) { const r = Math.random(); const n = r < .03 ? 3 : r < .28 ? 2 : 1; return Array.from({ length: n }, mk); }
 function refreshShop(p, extra) {
   for (const m of p.shop) returnToPool(m);
   p.shop = [];
@@ -2928,6 +3161,7 @@ function refreshShop(p, extra) {
   for (let i = 0; i < n; i++) { const m = drawMinion(p); if (m) p.shop.push(m); }
   p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p)));
   p.shopWares = rollOffers(() => makeWare(randomWareId(p)));
+  p.shopBoosts = BOOST_ON() ? rollOffers(() => makeBoost(randomBoostId(p))) : [];
   if (anom('an_sale')) while (p.shopWares.length < 2) p.shopWares.push(makeWare(randomWareId(p)));
   p.frozen = false;
 }
@@ -3088,6 +3322,8 @@ class Combat {
     const c = Object.assign({}, m); c.src = m.uid; c.uid = UID++; c.side = side; c.dead = false; c.ware = (m.ware || []).slice(); c.tware = [];
     c.psycho = !p.isGhost ? isPsycho(m, p) : !!m.psycho;
     const [ea, eh] = engBonus(p, m); c.atk += ea; c.hp += eh;
+    if (m.nx) { c.atk += m.nx.a; c.hp += m.nx.h; for (const k of m.nx.kw) c[k] = true; }
+    for (const f of (p.bfx || [])) { c.atk += f.a; c.hp += f.h; for (const k of f.kw) c[k] = true; }
     if (c.psycho) { c.atk *= psyMult(p, c); if (c.tribe === 'MAE') c.hp *= 4; }
     c.ma = c.atk; c.mx = c.hp;
     return c;
@@ -3300,7 +3536,7 @@ function newGame(humanHeroId, humanName, aiHeroIds, tribes, strategies, diff, an
     const h = HEROES[hid];
     G.players.push({ id: i, name: i === 0 ? (humanName || 'You') : h.name, isAI: i !== 0, hero: h, hp: 40, armor: h.armor, tier: 1, upCost: UPC[2], gold: 0,
       ram: 0, ramCap: 3, ramBonus: 0, hacks: [], engram: { a: 0, h: 0 }, vault: [],
-      board: [], hand: [], shop: [], shopSpells: [], shopWares: [], frozen: false, hpUsed: 0, perks: [], tavBuff: { a: 0, h: 0 }, freeRefresh: 0, nextGold: 0,
+      board: [], hand: [], shop: [], shopSpells: [], shopWares: [], shopBoosts: [], frozen: false, hpUsed: 0, perks: [], tavBuff: { a: 0, h: 0 }, freeRefresh: 0, nextGold: 0,
       spent: 0, arsenal: 0, honor: 0, mutation: 0, hacksCast: 0, ramCarry: 0, maxtacLost: 0, alive: true, lastOpp: null, nextOpp: null, placement: 0, pending: [], hdata: {}, triples: 0, lastSeen: [], heartUsed: false, lastResult: null, stash: 0,
       ai: Object.assign({ lvlBias: rnd(3) - 1, fav: null }, STRATS[(strategies && strategies[i]) || pick(Object.keys(STRATS))]) });
   });
@@ -3331,7 +3567,7 @@ function startTurnFor(p) {
     p.gold = Math.min(10, G.turn + 2) + p.nextGold + (anom('an_rain') ? 1 : 0); p.nextGold = 0;
     if (anom('an_leak') && G.turn > 1) giveSpell(p, randomSpellId(p));
     if (G.turn > 1 && p.tier < MAX_TIER) p.upCost = Math.max(0, p.upCost - 1);
-    p.hpUsed = 0; p.freeRefresh = 0; p.hacks = []; p.boughtThisTurn = false;
+    p.hpUsed = 0; p.freeRefresh = 0; p.hacks = []; p.boughtThisTurn = false; p.boostFree = BOOST_ON();
     if (p.hdata.cd > 0) p.hdata.cd--;
     if (p.winBonus) { p.gold += p.winBonus; p.winBonus = 0; }
     p.spent = 0; p.loaUsed = false; p.hacksTurn = 0;
@@ -3342,7 +3578,7 @@ function startTurnFor(p) {
     for (const pk of p.perks) { const d = PERKS[pk.id]; if (d.sot) d.sot(p); }
     for (const x of p.board.slice()) { const c = CARDS[x.id]; if (c.sot) c.sot(p, x); }
     if (p.hero.power.sot) p.hero.power.sot(p);
-    if (p.frozen) { p.frozen = false; if (!p.shopSpells.length) p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p))); if (!p.shopWares.length) p.shopWares = rollOffers(() => makeWare(randomWareId(p))); }
+    if (p.frozen) { p.frozen = false; if (!p.shopSpells.length) p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p))); if (!p.shopWares.length) p.shopWares = rollOffers(() => makeWare(randomWareId(p))); if (BOOST_ON() && !(p.shopBoosts || []).length) p.shopBoosts = [makeBoost(randomBoostId(p))]; }
     else refreshShop(p);
     if (G.turn === 4 && !p.quest) { const qo = questOffer(p); queue(p, { type: 'quest', opts: qo }); qo.forEach(x => ev(p, 'qoffer', x)); }
     if (G.turn === 6 || G.turn === 9) {
@@ -3405,11 +3641,12 @@ function applyResults(results) {
       p.lastResult = r.winner === -1 ? 'T' : r.winner === s ? 'W' : 'L'; if (r.winner === s) qProg(p, 'win', 1);
       p.lastOppName = o.name;
       if (r.winner === 1 - s) {
-        const d = Math.min(capT, r.dmg); p.lastDmg = d;
+        const d = p.halfNext ? Math.ceil(Math.min(capT, r.dmg) / 2) : Math.min(capT, r.dmg); p.lastDmg = d;
         let n = d; const ar = Math.min(p.armor, n); p.armor -= ar; n -= ar; p.hp -= n;
         if (p.hp <= 0 && (hasPerk(p, 'pk_secondwind') || anom('an_trauma')) && !p.heartUsed) { p.heartUsed = true; p.hp = anom('an_trauma') ? 15 : 1; }
       } else p.lastDmg = 0;
       if (r.winner === s && p.hero.id === 'jackie') p.winBonus = (p.winBonus || 0) + 3;
+      tickBoosts(p);
     }
   }
   for (const p of G.players) p.lastSeen = p.board.map(snap);
@@ -3500,6 +3737,10 @@ function aiPlayHand(p) {
       if (!t) { if (p.hand.every(x => x.kind === 'ware')) break; p.hand.push(p.hand.shift()); continue; }
       actInstall(p, 0, t); continue;
     }
+    if (card.kind === 'boost') {
+      if (BOOSTS[card.id].target && !p.board.length) { if (p.hand.every(x => x.kind === 'boost' || x.kind === 'ware')) break; p.hand.push(p.hand.shift()); continue; }
+      actUseBoost(p, 0, BOOSTS[card.id].target ? topBy(p.board, x => x.atk + x.hp) : null); continue;
+    }
     if (card.kind === 'spell') {
       const s = SPELLS[card.id]; let t = null;
       if (s.target) {
@@ -3551,6 +3792,8 @@ function aiTurn(p) {
     const lvTurn = LEVEL_TURN[p.tier + 1] + p.ai.lvlBias + st.lvl;
     const uc = upgradeCost(p);
     if (p.tier < MAX_TIER && p.gold >= uc && (uc <= 1 || G.turn >= lvTurn || (uc <= 3 && p.gold - uc >= 3)) && !(p.hp < 10 && p.gold - uc < 3 && uc > 0)) { actUpgrade(p); aiResolvePending(p); continue; }
+    // the first Booster each turn is free; later ones only with spare gold
+    if (BOOST_ON() && (p.shopBoosts || []).length && p.hand.length < HAND_MAX && (p.boostFree || p.gold - boostCost(p, p.shopBoosts[0]) >= 3 + (st.hoard ? 2 : 0)) && actBuyBoost(p, 0)) continue;
     // quickhacks use RAM, so buy whenever RAM allows
     const hoarding = st.hoard && p.board.some(x => ['vdb_cache', 'vdb_overflow', 'vdb_coder'].includes(x.id));
     let bought = false;
@@ -3650,7 +3893,7 @@ function aiSearchTurn(p, d) {
   p.ai = (best.prof !== ai0 && Math.random() < cfg.adopt) ? Object.assign({}, best.prof) : ai0;
 }
 
-root.BG = {
+root.BG = { BOOSTS, BOOST_LIST, actBuyBoost, actUseBoost, boostCost, makeBoost, randomBoostId,
   TRIBES, KW, KW_DESC, CARDS, CARD_LIST, SPELLS, SPELL_LIST, PERKS, PERK_LIST, WARE, WARE_LIST, HEROES, HERO_LIST, HAND_MAX, STRATS,
   get G() { return G; }, setG(g) { G = g; }, hooks, newGame, pickTribes, heroChoices, startTurn, endTurnAll, applyResults, alivePlayers, damageCap,
   actRefresh, actFreeze, actUpgrade, actBuy, actBuySpell, actBuyWare, actSell, actPlay, actInstall, actCast, actHeroPower, heroPowerUsable, actPickPerk, actReorder,
@@ -3721,6 +3964,7 @@ const GLOSS = Object.assign({}, B.KW_DESC, {
   'Next combat': 'Takes effect at the start of your next combat, then is used up.',
   'permanently': 'The change stays on the minion after combat ends.',
   'Perk': 'A hero upgrade chosen on turns 6 and 9.',
+  ...(window.NCBG_BOOST ? { 'Booster': 'A stim, drink or med for your own side. Bought with €$ (your first one each turn is free), never costs Humanity. Most last for the next combat; some are permanent.' } : {}),
   'Payback': 'Counts friendly minions that die while this is alive. When the count is reached, triggers and resets.',
   'Quest': 'Chosen on turn 4. Complete the goal to unlock its reward perk.',
   'Anomaly': 'A rule that changes the whole lobby for this game.',
@@ -3767,7 +4011,7 @@ function kwLine(m, c) {
 }
 function minionEl(m, z, i, extra) {
   const c = B.CARDS[m.id];
-  const cls = ['card', 'f-' + (c.tribe || 'N'), 't' + c.tier]; if (m.golden) cls.push('golden');
+  const cls = ['card', 'f-' + (c.tribe || 'N'), 't' + c.tier]; if (m.golden) cls.push('golden'); if (m.nx) cls.push('boosted');
   for (const k of ['taunt', 'shield', 'reborn', 'stealth']) if (m[k]) cls.push(k);
   if (extra && extra.cls) cls.push(extra.cls);
   const g = m.golden ? 2 : 1;
@@ -3784,12 +4028,21 @@ function minionEl(m, z, i, extra) {
   for (const k of ['venom', 'windfury', 'cleave', 'first', 'smash']) if (m[k]) cls.push(k);
   const img = artUrl(m.id);
   const badges = BADGES.filter(b => m[b[0]]).map(b => `<i class="bdg b-${b[0]}" data-tip="${tt(B.KW[b[0]], B.KW_DESC[B.KW[b[0]]])}">${b[1]}</i>`).join('');
-  return `<div class="${cls.join(' ')}" data-z="${z}" data-i="${i}" style="--i:${(m.uid || i || 0) % 9}" ${m.uid ? `data-uid="${m.uid}"` : ''}><div class="fx-taunt"></div><div class="fx-shield"></div><div class="fx-reborn"></div><div class="fx-psycho"></div><div class="fx-frame"></div><i class="cfx-run"></i><i class="tcorner" data-tip="${tt('Tier ' + c.tier, 'Appears in the Tavern from Tavern Tier ' + c.tier + '.')}"><b>${c.tier}</b></i><div class="cb"><div class="fx-venom"></div><div class="fx-wind"></div><div class="ch"><span class="ct" data-tip="${tt('Tier ' + c.tier, 'Appears in the Tavern from Tavern Tier ' + c.tier + '.')}">${c.tier}</span><span class="cn ${c.name.length > 15 ? 'nl2' : c.name.length > 11 ? 'nl' : ''}">${c.name}</span></div>${img ? `<div class="cimg" style="background-image:url(${img})"></div>` : `<div class="cs"><i class="css"></i><i class="csr"></i><i class="csg">${sym(m.id)}</i></div>`}<div class="ck">${kwify(kwLine(m, c))}</div><div class="cx ${(B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')).length + (m.ware || []).length * 18 > 110 ? 'xlong' : (B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')).length > 75 ? 'long' : ''}"><span class="tx">${kwify((B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')))}</span>${att}</div>${hum}<div class="cf"><span class="atk ${au} ${String(m.atk).length > 2 ? 'd3' : ''}" data-tip="${tt('Attack ' + m.atk, 'Damage this deals when it attacks or is attacked.')}">${m.atk}</span><span class="ctr" data-tip="${c.tribe ? tt(B.TRIBES[c.tribe].name, FDESC[c.tribe]) : tt('Neutral', 'Belongs to no faction.')}">${c.tribe ? B.TRIBES[c.tribe].name : 'Neutral'}</span><span class="hp ${hu} ${String(m.hp).length > 2 ? 'd3' : ''}" data-tip="${tt('Health ' + m.hp, 'Damage this can take before it dies.')}">${m.hp}</span></div><i class="cfx-sheen"></i></div><div class="bdgs">${badges}</div></div>`;
+  const nxs = m.nx ? `<span class="bst" data-tip="${tt('Boosted', `${m.nx.a || m.nx.h ? `+${m.nx.a}/+${m.nx.h}` : ''}${m.nx.kw.length ? (m.nx.a || m.nx.h ? ', ' : '') + m.nx.kw.map(k => B.KW[k] || ({ subderm: 'half damage' })[k] || k).join(', ') : ''} for the next ${m.nx.n > 1 ? m.nx.n + ' combats' : 'combat'}.`)}">⬮ BOOSTED</span>` : '';
+  return `<div class="${cls.join(' ')}" data-z="${z}" data-i="${i}" style="--i:${(m.uid || i || 0) % 9}" ${m.uid ? `data-uid="${m.uid}"` : ''}><div class="fx-taunt"></div><div class="fx-shield"></div><div class="fx-reborn"></div><div class="fx-psycho"></div><div class="fx-frame"></div><i class="cfx-run"></i><i class="c3-shadow"></i><i class="c3-back"></i><i class="c3-rim"></i><i class="tcorner" data-tip="${tt('Tier ' + c.tier, 'Appears in the Tavern from Tavern Tier ' + c.tier + '.')}"><b>${c.tier}</b></i><div class="cb"><div class="fx-venom"></div><div class="fx-wind"></div><div class="ch"><span class="ct" data-tip="${tt('Tier ' + c.tier, 'Appears in the Tavern from Tavern Tier ' + c.tier + '.')}">${c.tier}</span><span class="cn ${c.name.length > 15 ? 'nl2' : c.name.length > 11 ? 'nl' : ''}">${c.name}</span><i class="c3-f"></i></div>${img ? `<div class="cimg" style="background-image:url(${img})"></div>` : `<div class="cs"><i class="css"></i><i class="csr"></i><i class="csg">${sym(m.id)}</i></div>`}<div class="ck">${kwify(kwLine(m, c))}${nxs}</div><div class="cx ${(B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')).length + (m.ware || []).length * 18 > 110 ? 'xlong' : (B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')).length > 75 ? 'long' : ''}"><span class="tx">${kwify((B.cardText(c, m.golden, m, me) + (m.relic && B.CARDS[m.relic] ? ' Relic of ' + B.CARDS[m.relic].name + ': ' + B.cardText(B.CARDS[m.relic], false, m, me) : '')))}</span>${att}<i class="c3-f"></i></div>${hum}<div class="cf"><span class="atk ${au} ${String(m.atk).length > 2 ? 'd3' : ''}" data-tip="${tt('Attack ' + m.atk, 'Damage this deals when it attacks or is attacked.')}">${m.atk}</span><span class="ctr" data-tip="${c.tribe ? tt(B.TRIBES[c.tribe].name, FDESC[c.tribe]) : tt('Neutral', 'Belongs to no faction.')}">${c.tribe ? B.TRIBES[c.tribe].name : 'Neutral'}</span><span class="hp ${hu} ${String(m.hp).length > 2 ? 'd3' : ''}" data-tip="${tt('Health ' + m.hp, 'Damage this can take before it dies.')}">${m.hp}</span><i class="c3-f"></i></div><i class="cfx-sheen"></i></div><div class="bdgs">${badges}</div></div>`;
 }
 function spellEl(sp, z, i, cost) {
   const s = B.SPELLS[sp.id];
   const dear = me && cost > me.ram && z === 'sshop';
-  return `<div class="card qhack ${dear ? 'dear' : ''} ${s.target ? 'targeted' : ''}" data-z="${z}" data-i="${i}" ${sp.uid && z !== 'discs' ? `data-uid="${sp.uid}"` : ''}><div class="qh-legs"></div><div class="qh-pkg"><div class="qh-band"><span class="hcost" data-tip="${tt('RAM cost', `Buying this Quickhack costs ${cost} RAM. RAM refills every turn.`)}">${cost}</span><div class="clabel">${s.name}</div></div><div class="qh-type"><span>QUICKHACK</span><i></i><span>T${s.tier}</span></div><div class="htext">${kwify(B.defText(s, me))}</div></div><div class="qh-legs b"></div></div>`;
+  return `<div class="card qhack ${dear ? 'dear' : ''} ${s.target ? 'targeted' : ''}" data-z="${z}" data-i="${i}" ${sp.uid && z !== 'discs' ? `data-uid="${sp.uid}"` : ''}><div class="qh-legs"></div><div class="qh-pkg"><div class="qh-band"><span class="hcost" data-tip="${tt('RAM cost', `Buying this Quickhack costs ${cost} RAM. RAM refills every turn.`)}">${cost}</span><div class="clabel">${s.name}</div></div><div class="qh-type"><span>QUICKHACK</span><i></i><span>T${s.tier}</span></div><div class="htext">${kwify(B.defText(s, me))}</div></div><div class="qh-legs b"></div><div class="qt"><div class="qt-top"><span>QUICKHACK · T${s.tier}</span><b class="qt-cost" data-tip="${tt('RAM cost', `Buying this Quickhack costs ${cost} RAM. RAM refills every turn.`)}">${cost}</b></div><div class="qt-grid">${hexGrid(s.id)}</div><div class="qt-name">${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.exe</div><div class="qt-text">${kwify(B.defText(s, me))}<i class="qt-cur"></i></div></div></div>`;
+}
+function hexGrid(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const HX = ['1C', 'BD', '55', 'E9', '7A', 'FF']; let o = ''; for (let k = 0; k < 10; k++) { h = (h * 1103515245 + 12345) >>> 0; o += `<span class="${(h >>> 16) % 4 === 0 ? 'h' : ''}">${HX[(h >>> 8) % 6]}</span>`; } return o; }
+const BOOST_SYM = { b_bounce: '✚', b_maxdoc: '✚', b_beer: '◍', b_stim: '⟟', b_cola: '◍', b_monkey: '¤', b_blacklace: '⟟', b_glitter: '✦', b_immuno: '⬮', b_clot: '✚', b_chroma: '◍', b_ramjolt: '⚡', b_neuro: '⬮', b_toxin: '⚗', b_adren: '⟟', b_healthb: '✚', b_party: '❖', b_oxy: '⬮', b_smash: '⚗', b_berserk: '⚗', b_nanogel: '✚', b_focus: '⬮', b_synth: '✦', b_rations: '❖', b_trauma: '✚' };
+function boostEl(b, z, i) {
+  const d = B.BOOSTS[b.id]; const cost = me ? B.boostCost(me, b) : d.cost;
+  const dear = me && z === 'bshop' && cost > me.gold;
+  const lq = { '✚': '#ff4f6d', '◍': '#ffb000', '⟟': '#5ef6ff', '⬮': '#b6ff3a', '⚗': '#c43cff' }[BOOST_SYM[b.id]] || '#fcee0a';
+  return `<div class="card boost ${dear ? 'dear' : ''} ${d.target ? 'targeted' : ''} ${cost === 0 && z === 'bshop' ? 'free' : ''}" style="--lq:${lq}" data-z="${z}" data-i="${i}" ${b.uid ? `data-uid="${b.uid}"` : ''}><div class="bo">${z === 'hand' ? '' : `<span class="bo-cost" data-tip="${tt('€$ cost', cost === 0 && z === 'bshop' ? 'Your first Booster each turn is free.' : `Buying this Booster costs ${cost} €$. Your first Booster each turn is free.`)}">${cost === 0 && z === 'bshop' ? 'FREE' : cost}</span>`}<div class="bo-win"><i class="bo-cap"></i><span class="bo-sym">${BOOST_SYM[b.id] || '✚'}</span></div><div class="bo-name">${d.name}</div><div class="bo-type">BOOSTER · ${d.dur.toUpperCase()}</div><div class="bo-text">${kwify(B.defText(d, me))}</div><div class="bo-dose"></div></div></div>`;
 }
 function wareEl(w, z, i) {
   const d = B.WARE[w.id]; const cost = me ? B.wareCost(me, w) : d.cost;
@@ -3797,7 +4050,7 @@ function wareEl(w, z, i) {
   const img = artUrl(w.id);
   return `<div class="card ware ${dear ? 'dear' : ''} ${d.malicious ? 'mal' : d.rnd ? 'rnd' : ''}" data-z="${z}" data-i="${i}" ${w.uid ? `data-uid="${w.uid}"` : ''}><div class="wb"><div class="wtop"><span class="wcost" data-tip="${tt('€$ cost', `Buying this Cyberware costs ${cost} €$.`)}">${cost}</span><span class="whum" data-tip="${tt('Humanity cost', `Installing this uses ${d.hum} of the minion\'s Humanity. Going over its Humanity turns it into a Cyberpsycho.`)}">−${d.hum} HUM</span></div><div class="wname">${d.name}</div>${img ? `<div class="cimg" style="background-image:url(${img})"></div>` : `<div class="wsym">${sym(w.id)}</div>`}<div class="wtext">${kwify(B.defText(d, me))}</div><div class="wtag">CYBERWARE · T${d.tier}</div></div></div>`;
 }
-function cardEl(card, z, i, extra) { return card.kind === 'spell' ? spellEl(card, z, i, B.spellCost(me, card)) : card.kind === 'ware' ? wareEl(card, z, i) : minionEl(card, z, i, extra); }
+function cardEl(card, z, i, extra) { return card.kind === 'boost' ? boostEl(card, z, i) : card.kind === 'spell' ? spellEl(card, z, i, B.spellCost(me, card)) : card.kind === 'ware' ? wareEl(card, z, i) : minionEl(card, z, i, extra); }
 
 // ---------- layout sizing ----------
 // One card size for the whole table: every row (Tavern, board, enemy, hand) uses the same --cw.
@@ -3975,7 +4228,7 @@ function renderRecruit() {
   const tchg = S.prevTier != null && S.prevTier !== me.tier; S.prevTier = me.tier;
   const shopN = [0, 3, 4, 4, 5, 5, 6];
   $('#tavbar').innerHTML = `<div id="tierBadge" data-tip="${tt('Tavern Tier ' + me.tier, `The Tavern offers minions of Tier ${me.tier} and lower, ${shopN[me.tier]} at a time, plus one Cyberware and one Quickhack.`)}">TIER ${me.tier}</div>
-    <button class="tbtn tav" id="bUp" data-tip="${tt('Upgrade Tavern', me.tier >= B.MAX_TIER ? 'Your Tavern is at the highest Tier.' : `Costs ${uc} €$. Reach Tier ${me.tier + 1} to find stronger minions. The cost drops by 1 each turn.`)}" ${me.tier >= 6 || me.gold < uc ? 'disabled' : ''}>${me.tier >= 6 ? 'MAX' : `▲ <span class="cost">${uc}</span>`}</button>
+    <button class="tbtn tav" id="bUp" data-tip="${tt('Upgrade Tavern', me.tier >= B.MAX_TIER ? 'Your Tavern is at the highest Tier.' : `Costs ${uc} €$. Reach Tier ${me.tier + 1} to find stronger minions. The cost drops by 1 each turn.`)}" ${me.tier >= B.MAX_TIER || me.gold < uc ? 'disabled' : ''}>${me.tier >= B.MAX_TIER ? 'MAX' : `▲ <span class="cost">${uc}</span>`}</button>
     <button class="tbtn tav" id="bRef" data-tip="${tt('Refresh', `Costs ${me.freeRefresh ? '0 (free)' : '1'} €$. Replace every minion, the Cyberware and the Quickhack in the Tavern.`)}" ${me.gold < 1 && !me.freeRefresh ? 'disabled' : ''}>⟳ <span class="cost">${me.freeRefresh ? 0 : 1}</span></button>
     <button class="tbtn tav ${me.frozen ? 'on' : ''}" id="bFrz" data-tip="${tt(me.frozen ? 'Unfreeze' : 'Freeze', 'Free. Keep the current Tavern offers for next turn.')}">❄</button>
     <div class="tribechips">${tribeChips(G.tribes)}</div>${anomChip(G.anomaly)}
@@ -3995,6 +4248,7 @@ function renderRecruit() {
   let html = me.shop.map((m, i) => { let h = minionEl(m, 'shop', i, tgtCls('shop', m)); if (!m.golden && owned(m.id) >= 2) h = h.replace('<div class="card ', '<div class="card triplehint ').replace('<div class="bdgs">', `<div class="trip" data-tip="${tt('Completes a triple', 'You own two copies. Buy this one and the three combine into a Golden minion: stats of all three, effects tripled.')}">◆ TRIPLE</div><div class="bdgs">`); return h; }).join('');
   me.shopWares.forEach((w, i) => { html += wareEl(w, 'wshop', i); });
   me.shopSpells.forEach((sp, i) => { html += spellEl(sp, 'sshop', i, B.spellCost(me, sp)); });
+  (me.shopBoosts || []).forEach((b, i) => { html += boostEl(b, 'bshop', i); });
   shop.innerHTML = html;
   const board = $('#board');
   const bh = me.board.map((m, i) => minionEl(m, 'board', i, tgtCls('board', m)));
@@ -4059,6 +4313,7 @@ function renderBottom() {
   ctrEl.classList.toggle('inrow', deskCtr);
   const ctrs = [
     ['ENGRAMS', (me.vault || []).length, '#ff2d55', tt('Engram vault', (me.vault || []).length ? (me.vault || []).slice().reverse().map(e => `${B.CARDS[e.id].name} ${e.atk}/${e.hp}`).join(' · ') : 'Empty.'), (me.vault || []).length > 0],
+    ['BOOST', (me.bfx || []).length ? '+' + me.bfx.reduce((t, f) => t + f.a, 0) + '/+' + me.bfx.reduce((t, f) => t + f.h, 0) : '', '#b6ff3a', (me.bfx || []).length ? tt('Boosters on your whole board', me.bfx.map(f => `+${f.a}/+${f.h}${f.kw.length ? ' and ' + f.kw.map(k => B.KW[k] || k).join(', ') : ''} for ${f.n > 1 ? f.n + ' combats' : 'the next combat'}`).join('. ') + '.') : '', !!(me.bfx || []).length],
     ['QUEST', me.quest ? `${me.quest.prog}/${me.quest.need}` : '', '#39ff88', me.quest ? tt(B.QUESTS[me.quest.q].name + ' — ' + B.QUESTS[me.quest.q].text(me.quest.need), 'Reward: ' + B.PERKS[me.quest.r].name + '. ' + B.defText(B.PERKS[me.quest.r], me)) : '', !!(me.quest && !me.quest.done)],
     ['ARSENAL', me.arsenal, '#4fc3ff', null, me.arsenal > 0], ['HONOR', me.honor, '#2bffc6', null, me.honor > 0], ['MUTATION', me.mutation, '#2fd6ae', null, me.mutation > 0],
     ['HACKS', me.hacksCast, '#a66bff', null, me.hacksCast > 0 && me.board.some(x => ['vdb_tracer', 'vdb_ghost'].includes(x.id))]].filter(c => c[4]);
@@ -4095,6 +4350,8 @@ function tipFor(el) {
   if (z === 'shop') return me.shop[i] && minionTip(me.shop[i]).replace('<div class="tbox">', `<div class="tbox"><div class="kd"><em>Buy:</em> ${B.buyCost(me)} €$. Drag down to your hand.</div>`);
   if (z === 'wshop') return `<div class="tbox"><div class="kd"><em>Cyberware:</em> buy with €$, then drag from your hand onto a minion to install it. Each piece uses that minion's Humanity; going over turns it into a Cyberpsycho.</div></div>`;
   if (z === 'sshop') return `<div class="tbox"><div class="kd"><em>Quickhack:</em> a one-time effect. Costs RAM, not €$. Buy it, then drag it from your hand onto the board${me.shopSpells[i] && B.SPELLS[me.shopSpells[i].id].target ? ' or onto a friendly minion' : ''} to cast it.</div></div>`;
+  if (z === 'bshop') return `<div class="tbox"><div class="kd"><em>Booster:</em> buy with €$ (your first one each turn is free), then drag it from your hand onto ${me.shopBoosts[i] && B.BOOSTS[me.shopBoosts[i].id].target ? 'a friendly minion' : 'the board'} to use it. Boosters never cost Humanity.</div></div>`;
+  if (z === 'hand' && me.hand[i] && me.hand[i].kind === 'boost') return `<div class="tbox"><div class="kd"><em>Booster:</em> drag onto ${B.BOOSTS[me.hand[i].id].target ? 'a friendly minion' : 'the board'} to use it.</div></div>`;
   if (z === 'hand') { const c = me.hand[i]; if (c && c.kind === 'ware') return `<div class="tbox"><div class="kd"><em>Cyberware:</em> drag onto a friendly minion to install. Uses ${B.WARE[c.id].hum} Humanity.</div><div class="kd"><em>Cyberpsycho:</em> ${B.KW_DESC['Cyberpsycho']}</div></div>`; return c && (c.kind !== 'spell' ? minionTip(c) : `<div class="tbox"><div class="kd"><em>Quickhack:</em> drag onto the board${B.SPELLS[c.id].target ? ' or onto a friendly minion' : ''} to cast.</div></div>`); }
   if (z === 'board') return me.board[i] && minionTip(me.board[i]).replace('<div class="tbox">', `<div class="tbox"><div class="kd"><em>Sell:</em> drag up to the Tavern for 3 €$. Drag sideways to reorder; minions attack from left to right.</div>`);
   if (z === 'cmb' || z === 'peek' || z === 'lib') return el._m && minionTip(el._m);
@@ -4174,7 +4431,7 @@ function dragMove(x, y) {
 
   clearDragMarks();
   const { zone, card } = zoneAt(x, y);
-  if (d.z === 'shop' || d.z === 'sshop' || d.z === 'wshop') { if (zone === 'board' || zone === 'bottom') $('#bottom').classList.add('zone-hot'); return; }
+  if (d.z === 'shop' || d.z === 'sshop' || d.z === 'wshop' || d.z === 'bshop') { if (zone === 'board' || zone === 'bottom') $('#bottom').classList.add('zone-hot'); return; }
   if (d.z === 'board') {
     if (zone === 'top') { $('#top').classList.add('zone-sell'); return; }
     if (zone === 'board') placeIns(x);
@@ -4183,7 +4440,8 @@ function dragMove(x, y) {
   if (d.z === 'hand') {
     const c = me.hand[d.i];
     if (zone === 'board' || zone === 'top') {
-      if (c.kind === 'ware') { if (card && card.dataset.z === 'board') card.classList.add('fuse'); else $('#board').classList.add('zone-hot'); return; }
+      if (c.kind === 'ware' || (c.kind === 'boost' && B.BOOSTS[c.id].target)) { if (card && card.dataset.z === 'board') card.classList.add('fuse'); else $('#board').classList.add('zone-hot'); return; }
+      if (c.kind === 'boost') { $('#board').classList.add('zone-hot'); return; }
       if (c.kind === 'spell') { if (card && card.dataset.z === 'board' && B.SPELLS[c.id].target) card.classList.add('fuse'); else $('#board').classList.add('zone-hot'); return; }
       placeIns(x);
     }
@@ -4199,13 +4457,18 @@ function doDrop(d, x, y) { const { zone, card } = zoneAt(x, y);
   if (d.z === 'shop') { if (zone === 'board' || zone === 'bottom') B.actBuy(me, d.i); }
   else if (d.z === 'sshop') { if (zone === 'board' || zone === 'bottom') B.actBuySpell(me, d.i); }
   else if (d.z === 'wshop') { if (zone === 'board' || zone === 'bottom') B.actBuyWare(me, d.i); }
+  else if (d.z === 'bshop') { if (zone === 'board' || zone === 'bottom') B.actBuyBoost(me, d.i); }
   else if (d.z === 'board') {
     if (zone === 'top') B.actSell(me, d.i);
     else if (zone === 'board') { let to = insIndex(x); B.actReorder(me, d.i, to); }
   } else if (d.z === 'hand') {
     const c = me.hand[d.i];
     if (zone === 'board' || zone === 'top') {
-      if (c.kind === 'ware') {
+      if (c.kind === 'boost') {
+        const bo = B.BOOSTS[c.id];
+        if (!bo.target) B.actUseBoost(me, d.i, null);
+        else { const bi = boardIdxOf(card); if (bi >= 0) B.actUseBoost(me, d.i, me.board[bi]); else if (me.board.length) S.tgt = { kind: 'boost', i: d.i, zone: 'board', filter: () => true }; }
+      } else if (c.kind === 'ware') {
         const bi = boardIdxOf(card);
         if (bi >= 0) B.actInstall(me, d.i, me.board[bi]);
         else if (me.board.length) S.tgt = { kind: 'ware', i: d.i, zone: 'board', filter: () => true };
@@ -4242,13 +4505,14 @@ document.addEventListener('pointerdown', e => {
       if (tg.kind === 'play') B.actPlay(me, tg.i, tg.pos, t);
       else if (tg.kind === 'spell') B.actCast(me, tg.i, t);
       else if (tg.kind === 'ware') B.actInstall(me, tg.i, t);
+      else if (tg.kind === 'boost') B.actUseBoost(me, tg.i, t);
       else if (tg.kind === 'power') B.actHeroPower(me, t);
       render(); e.preventDefault(); return;
     }
     if (!e.target.closest('#powerBtn')) { S.tgt = null; render(); }
     return;
   }
-  if (!el || !['shop', 'sshop', 'wshop', 'hand', 'board'].includes(el.dataset.z)) return;
+  if (!el || !['shop', 'sshop', 'wshop', 'bshop', 'hand', 'board'].includes(el.dataset.z)) return;
   const d = S.drag = { el, z: el.dataset.z, i: +el.dataset.i, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, started: false, mode: null, type: e.pointerType, pid: e.pointerId };
   if (e.pointerType !== 'mouse') {
     stopGlide();
@@ -4309,7 +4573,7 @@ function endDrag(e, cancel) {
   S.drag = null; clearTimeout(d.hold);
   if (d.mode === 'scroll') { if (!cancel) startGlide(d.row, d.vx || 0); return; }
   if (d.started) { if (d.el.dataset.uid) S.dropRect = { uid: d.el.dataset.uid, r: d.ghost.getBoundingClientRect() }; d.ghost.remove(); d.el.classList.remove('dragging'); if (!cancel) doDrop(d, e.clientX, e.clientY); else { clearDragMarks(); render(); } }
-  else if (!cancel && d.type !== 'mouse' && S.shopFit && isPortrait() && ['shop', 'sshop', 'wshop'].includes(d.z) && $('#shop').classList.contains('fitrow')) {
+  else if (!cancel && d.type !== 'mouse' && S.shopFit && isPortrait() && ['shop', 'sshop', 'wshop', 'bshop'].includes(d.z) && $('#shop').classList.contains('fitrow')) {
     const uid = d.el.dataset.uid; S.shopFit = false;
     flipRender(() => { render(); const shop = $('#shop'), el = uid && shop.querySelector(`[data-uid="${uid}"]`); if (el) shop.scrollLeft = Math.max(0, el.offsetLeft + el.offsetWidth / 2 - shop.clientWidth / 2); });
   }
@@ -4546,7 +4810,7 @@ function playCombat(res, done) {
   const log = document.createElement('div'); log.id = 'clog';
   log.innerHTML = `<div class="clh">COMBAT LOG</div><div class="clb"></div>`;
   $('#main').appendChild(log);
-  if (isPortrait()) { const mb = $('#main').getBoundingClientRect(), bo = $('#bottom').getBoundingClientRect(); log.style.top = (bo.top - mb.top + 4) + 'px'; log.style.bottom = '6px'; log.style.height = 'auto'; }
+  if (isPortrait()) { const mb = $('#main').getBoundingClientRect(), bo = $('#bottom').getBoundingClientRect(), hb = $('#heroBox').getBoundingClientRect(); log.style.top = (bo.top - mb.top + 2) + 'px'; log.style.bottom = Math.max(4, mb.bottom - hb.top + 4) + 'px'; log.style.height = 'auto'; }
   else if (innerWidth >= 760 && innerHeight >= 520) { const mb = $('#main').getBoundingClientRect(), bb = $('#board').getBoundingClientRect(); log.style.bottom = Math.max(8, mb.bottom - bb.bottom + 4) + 'px'; }
   const lb = log.querySelector('.clb');
   const L = (html, cls) => { const d = document.createElement('div'); d.className = 'cl ' + (cls || ''); d.innerHTML = html; lb.appendChild(d); lb.scrollTop = lb.scrollHeight; };
@@ -4618,6 +4882,7 @@ function playCombat(res, done) {
     const sx = r1.width / r0b.width, dx = r1.left - r0b.left, dy = r1.top - r0b.top;
     await anim(c, [{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${sx})` }], { duration: dur, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
   }
+  const Z3 = z => document.documentElement.classList.contains('t3d') ? ` translateZ(${z}px)` : '';
   async function duel(f, nf) {
     const aEl0 = q(f.a), tEl0 = q(f.t);
     if (!aEl0 || !tEl0) return;
@@ -4644,9 +4909,9 @@ function playCombat(res, done) {
       const reach = Math.max(0, len - (f.ff ? ra.width * .9 : ra.height * .82));
       const sx = ux * reach, sy = uy * reach;
       // wind-up, strike
-      await anim(A, [{ transform: 'none' }, { transform: `translate(${-ux * 22}px,${-uy * 22}px) scale(1.05) rotate(${ux * -3}deg)` }], { duration: T(380), easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+      await anim(A, [{ transform: 'none' }, { transform: `translate(${-ux * 22}px,${-uy * 22}px) scale(1.05) rotate(${ux * -3}deg)` + Z3(70) + (Z3(1) ? ` rotateX(${uy * 18}deg) rotateY(${-ux * 18}deg)` : '') }], { duration: T(380), easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
       { const r0 = A.getBoundingClientRect(); streak(dfx, r0.left + r0.width / 2 - ux * 22, r0.top + r0.height / 2 - uy * 22, sx + ux * 22, sy + uy * 22, T(190)); }
-      await anim(A, [{ transform: `translate(${-ux * 22}px,${-uy * 22}px) scale(1.05)` }, { transform: `translate(${sx * .5 - uy * 18}px,${sy * .5 + ux * 18}px) scale(1.1) rotate(${ux * 4}deg)`, offset: .5 }, { transform: `translate(${sx}px,${sy}px) scale(1.07)` }], { duration: T(190), easing: 'cubic-bezier(.75,0,1,.7)', fill: 'forwards' });
+      await anim(A, [{ transform: `translate(${-ux * 22}px,${-uy * 22}px) scale(1.05)` + Z3(70) + (Z3(1) ? ` rotateX(${uy * 18}deg) rotateY(${-ux * 18}deg)` : '') }, { transform: `translate(${sx * .5 - uy * 18}px,${sy * .5 + ux * 18}px) scale(1.1) rotate(${ux * 4}deg)` + Z3(120), offset: .5 }, { transform: `translate(${sx}px,${sy}px) scale(1.07)` + Z3(10) + (Z3(1) ? ` rotateX(${-uy * 12}deg) rotateY(${ux * 12}deg)` : '') }], { duration: T(190), easing: 'cubic-bezier(.75,0,1,.7)', fill: 'forwards' });
       // impact
       const ix = (ra.left + ra.width / 2) + sx + ux * ra.width * .45, iy = (ra.top + ra.height / 2) + sy + uy * ra.height * .45;
       burst(dfx, ix, iy, 26, '#f3e600', 110); shock(dfx, ix, iy, '#ffffff', 4); slash(dfx, ix, iy, Math.atan2(uy, ux));
@@ -4654,7 +4919,7 @@ function playCombat(res, done) {
       if (window.FX) FX.flash(big ? 1 : .55, f.ff ? [1, .2, .1] : [1, .1, .35]);
       stage.classList.remove('chroma'); void stage.offsetWidth; stage.classList.add('chroma');
       anim(stage, [{ transform: 'translate(0,0)' }, { transform: `translate(${ux * 7}px,${uy * 7}px)` }, { transform: `translate(${-ux * 4}px,${-uy * 4}px)` }, { transform: 'translate(0,0)' }], { duration: 260 });
-      anim(Tc, [{ transform: 'none' }, { transform: `translate(${ux * 14}px,${uy * 14}px) rotate(${ux * 3}deg)` }, { transform: 'none' }], { duration: T(320), easing: 'ease-out' });
+      anim(Tc, [{ transform: 'none' }, { transform: `translate(${ux * 14}px,${uy * 14}px) rotate(${ux * 3}deg)` + Z3(-30) + (Z3(1) ? ` rotateX(${-uy * 25}deg) rotateY(${ux * 25}deg)` : '') }, { transform: 'none' }], { duration: T(320), easing: 'ease-out' });
       const hs = nf && nf.type === 'state' ? nf.hits : [];
       const parts = [];
       for (const h of hs) {
@@ -4821,7 +5086,7 @@ function openLibrary(inGame) {
 }
 function renderLibrary() {
   const el = $('#library');
-  const tabs = [['minions', 'Minions', 'Every minion, by faction and Tier.'], ['heroes', 'Heroes', 'All heroes and their Hero Powers.'], ['ware', 'Cyberware', 'Implants sold in the Tavern for €$ and installed on minions.'], ['hacks', 'Quickhacks', 'Programs bought with RAM.'], ['perks', 'Perks', 'Hero upgrades offered on turns 6 and 9.'], ['kw', 'Mechanics', 'Every keyword and mechanic explained.']];
+  const tabs = [['minions', 'Minions', 'Every minion, by faction and Tier.'], ['heroes', 'Heroes', 'All heroes and their Hero Powers.'], ['ware', 'Cyberware', 'Implants sold in the Tavern for €$ and installed on minions.'], ['hacks', 'Quickhacks', 'Programs bought with RAM.'], ...(window.NCBG_BOOST ? [['boost', 'Boosters', 'Stims, drinks and meds bought with €$. The first each turn is free.']] : []), ['perks', 'Perks', 'Hero upgrades offered on turns 6 and 9.'], ['kw', 'Mechanics', 'Every keyword and mechanic explained.']];
   const tribes = ['ALL'].concat(Object.keys(B.TRIBES), ['N']);
   let body = '';
   const q = LIB.q.toLowerCase();
@@ -4837,12 +5102,14 @@ function renderLibrary() {
     body = `<div class="lgrid">${B.WARE_LIST.filter(w => (!LIB.tier || w.tier === LIB.tier) && match(w.name, B.defText(w, me))).map((w, i) => wareEl({ id: w.id }, 'libw', i)).join('')}</div>`;
   } else if (LIB.tab === 'hacks') {
     body = `<div class="lgrid">${B.SPELL_LIST.filter(x => (!LIB.tier || x.tier === LIB.tier) && match(x.name, B.defText(x, me))).map((x, i) => spellEl({ id: x.id }, 'libs', i, x.cost)).join('')}</div>`;
+  } else if (LIB.tab === 'boost') {
+    body = `<div class="lgrid">${B.BOOST_LIST.filter(x => (!LIB.tier || x.tier === LIB.tier) && match(x.name, B.defText(x, me))).map((x, i) => boostEl({ id: x.id }, 'libb', i)).join('')}</div>`;
   } else if (LIB.tab === 'perks') {
     body = `<div class="pgrid">${B.PERK_LIST.filter(p => match(p.name, B.defText(p, me))).map(p => `<div class="implopt static"><div class="in1">${p.name}</div><div class="ic">${p.greater ? 'GREATER · TURN 9' : 'LESSER · TURN 6'} · ${p.cost} GOLD</div><div class="it">${kwify(B.defText(p, me))}</div></div>`).join('')}</div>`;
   } else {
     body = `<div class="kwlist">${Object.entries(GLOSS).filter(([k, v]) => match(k, v)).map(([k, v]) => `<div class="kwrow"><b>${k}</b><span>${kwify(v).replace(new RegExp('<span class="kwt"[^>]*>' + k + '</span>'), k)}</span></div>`).join('')}</div>`;
   }
-  const showTribe = LIB.tab === 'minions', showTier = ['minions', 'ware', 'hacks'].includes(LIB.tab);
+  const showTribe = LIB.tab === 'minions', showTier = ['minions', 'ware', 'hacks', 'boost'].includes(LIB.tab);
   el.innerHTML = `<div class="lhead"><button class="backbtn" id="libBack" data-tip="${tt(LIB.inGame ? 'Back to game' : 'Back to menu', '')}">◂ ${LIB.inGame ? 'GAME' : 'MENU'}</button><h2>LIBRARY</h2>
     <div class="ltabs">${tabs.map(t => `<button class="${LIB.tab === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
     <input type="search" id="libQ" placeholder="Search…" value="${LIB.q.replace(/"/g, '&quot;')}" data-tip="${tt('Search', 'Filter by name, text or keyword.')}"></div>
@@ -4981,6 +5248,7 @@ const ACTS = {
   actPlay: (p, i, pos, t) => ['play', { i, pos, tg: t ? t.uid : null }], actInstall: (p, i, t) => ['install', { i, tg: t ? t.uid : null }],
   actCast: (p, i, t) => ['cast', { i, tg: t ? t.uid : null }], actHeroPower: (p, t) => ['power', { tg: t && t.uid != null ? t.uid : null }],
   actUpgrade: () => ['upgrade', {}], actRefresh: () => ['refresh', {}], actFreeze: () => ['freeze', {}], actPickPerk: (p, id) => ['pick', { id }],
+  actBuyBoost: (p, i) => ['buyBoost', { i }], actUseBoost: (p, i, t) => ['useBoost', { i, tg: t ? t.uid : null }],
 };
 function netPatch(on) {
   for (const k in ACTS) {
@@ -5332,5 +5600,19 @@ void main(){
   FX.glitchIn = el => { if (!el) return; el.classList.remove('glitchin'); void el.offsetWidth; el.classList.add('glitchin'); setTimeout(() => el.classList.remove('glitchin'), 520); };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startShader); else startShader();
+})();
+</script><script>// 3D preview: phone tilt nudges every card on the table
+(function () {
+  if (!document.documentElement.classList.contains('t3d')) return;
+  const root = document.documentElement.style;
+  let gx = 0, gy = 0, base = null;
+  addEventListener('deviceorientation', e => {
+    if (e.beta == null || e.gamma == null) return;
+    if (!base) base = { b: e.beta, g: e.gamma };
+    base.b += (e.beta - base.b) * .01; base.g += (e.gamma - base.g) * .01;
+    const tx = Math.max(-8, Math.min(8, (e.beta - base.b) * .45)), ty = Math.max(-8, Math.min(8, (e.gamma - base.g) * .45));
+    gx += (tx - gx) * .3; gy += (ty - gy) * .3;
+    root.setProperty('--dgx', gx.toFixed(2)); root.setProperty('--dgy', gy.toFixed(2));
+  }, { passive: true });
 })();
 </script></body></html>

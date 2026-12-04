@@ -68,6 +68,7 @@ function makeMinion(id, golden) {
 }
 function makeSpell(id) { return { uid: UID++, kind: 'spell', id }; }
 function makeWare(id) { return { uid: UID++, kind: 'ware', id }; }
+function makeBoost(id) { return { uid: UID++, kind: 'boost', id }; }
 // ---- effect scaling: permanent repeating gains x Tavern Tier, everything else x Tier x Turn ----
 let CUR_CS = null;
 function ownerOf(m) {
@@ -613,6 +614,62 @@ S('sp_blackwall', 'Blackwall Breach', 6, 8, 'Next combat: a rogue AI takes over 
 S('sp_collapse', 'System Collapse', 6, 9, 'Next combat: the enemy minion with the highest Attack is erased: destroyed before the fight and removed from their board forever.', { cast: p => p.hacks.push('collapse') });
 function turncoat(cs, t) { if (!t || t.turncoat) return; if (!t.psycho) { t.psycho = true; t.atk *= 2; } t.turncoat = true; }
 const kOne = p => p ? (p.tier || 1) * Math.max(1, (G && G.turn) || 1) : 1;
+// ---------------- BOOSTERS: stims, drinks and meds. Only help your side, never cost Humanity. ----------------
+// Off unless the page turns them on (preview build).
+const BOOST_ON = () => !!root.NCBG_BOOST;
+const BOOSTS = {}; const BOOST_LIST = [];
+function Bo(id, name, tier, cost, dur, text, o) { const b = Object.assign({ id, name, tier, cost, dur, text, kind: 'boost' }, o); BOOSTS[id] = b; BOOST_LIST.push(b); }
+// next-combat effect on one minion (n = how many combats it lasts)
+const nx = (m, a, h, kw, n) => { const e = m.nx || (m.nx = { a: 0, h: 0, kw: [], n: 0 }); e.a += a || 0; e.h += h || 0; for (const k of (kw || [])) if (!e.kw.includes(k)) e.kw.push(k); e.n = Math.max(e.n, n || 1); };
+const bfx = (p, a, h, kw, n) => { (p.bfx || (p.bfx = [])).push({ a: a || 0, h: h || 0, kw: kw || [], n: n || 1 }); };
+const T1 = { target: true };
+Bo('b_bounce', 'Bounce Back', 1, 1, 'Next combat', k => `Give a minion +${3 * k} Health for the next combat.`, Object.assign({ use: (p, m) => nx(m, 0, 3 * kOne(p)) }, T1));
+Bo('b_maxdoc', 'MaxDoc Mk.1', 1, 1, 'Next combat', 'Give a minion Barrier for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['shield']) }, T1));
+Bo('b_beer', 'Synth Beer', 1, 1, 'Permanent', (k, t) => `Give a minion +${t}/+${t}.`, Object.assign({ use: (p, m) => buff(m, p.tier, p.tier) }, T1));
+Bo('b_stim', 'Stim Shot', 1, 2, 'Next combat', 'Give a minion Overclock (attacks twice) for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['windfury']) }, T1));
+Bo('b_cola', 'Nicola Classic', 1, 1, 'Next combat', k => `Give your minions +${k} Health for the next combat.`, { use: p => bfx(p, 0, kOne(p)) });
+Bo('b_monkey', 'Spunky Monkey', 1, 1, 'Next turn', 'Gain 2 extra €$ next turn.', { use: p => { p.nextGold = (p.nextGold || 0) + 2; } });
+Bo('b_blacklace', 'Black Lace', 2, 2, 'Next combat', k => `Give a minion +${3 * k} Attack and Kerenzikov for the next combat.`, Object.assign({ use: (p, m) => nx(m, 3 * kOne(p), 0, ['first']) }, T1));
+Bo('b_glitter', 'Glitter', 2, 2, 'Next combat', k => `Give a minion Optical Camo and +${k}/+${k} for the next combat.`, Object.assign({ use: (p, m) => nx(m, kOne(p), kOne(p), ['stealth']) }, T1));
+Bo('b_immuno', 'Immunosuppressant', 2, 2, 'Permanent', 'Give a minion +2 Humanity, so it can carry more Cyberware.', Object.assign({ use: (p, m) => { m.humMod = (m.humMod || 0) + 2; } }, T1));
+Bo('b_clot', 'Rapid Clot', 2, 2, 'Next combat', 'Give a minion Reboot for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['reborn']) }, T1));
+Bo('b_chroma', 'Chromanticore', 2, 2, 'Next combat', k => `Give your minions +${k} Attack for the next combat.`, { use: p => bfx(p, kOne(p), 0) });
+Bo('b_ramjolt', 'RAM Jolt', 2, 1, 'This turn', 'Gain 2 RAM this turn.', { use: p => { p.ram += 2; } });
+Bo('b_neuro', 'Neuroblocker', 3, 2, 'Next combat', 'Next combat, a minion takes only half damage from every hit.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['subderm']) }, T1));
+Bo('b_toxin', 'Neurotoxin Coat', 3, 2, 'Next combat', 'Give a minion Venom for the next combat.', Object.assign({ use: (p, m) => nx(m, 0, 0, ['venom']) }, T1));
+Bo('b_adren', 'Adrenaline Shot', 3, 3, 'Next 2 combats', k => `Give a minion +${2 * k}/+${2 * k} for the next 2 combats.`, Object.assign({ use: (p, m) => nx(m, 2 * kOne(p), 2 * kOne(p), [], 2) }, T1));
+Bo('b_healthb', 'Health Booster', 3, 2, 'Permanent', (k, t) => `Give a minion +${3 * t} Health.`, Object.assign({ use: (p, m) => buff(m, 0, 3 * p.tier) }, T1));
+Bo('b_party', 'Party Pack', 3, 3, 'Next combat', k => `Give your minions +${k}/+${k} for the next combat.`, { use: p => bfx(p, kOne(p), kOne(p)) });
+Bo('b_oxy', 'Oxy-Tabs', 3, 2, 'Next combat', 'If you lose your next combat, your hero takes half damage.', { use: p => { p.halfNext = true; } });
+Bo('b_smash', 'Gorilla Juice', 4, 3, 'Next combat', k => `Give a minion Smash and +${2 * k} Attack for the next combat.`, Object.assign({ use: (p, m) => nx(m, 2 * kOne(p), 0, ['smash']) }, T1));
+Bo('b_berserk', 'Berserk Serum', 4, 3, 'Next combat', k => `Give a minion Cleave and +${k}/+${k} for the next combat.`, Object.assign({ use: (p, m) => nx(m, kOne(p), kOne(p), ['cleave']) }, T1));
+Bo('b_nanogel', 'Nano-Repair Gel', 4, 3, 'Permanent', (k, t) => `Give a minion +${t}/+${2 * t}.`, Object.assign({ use: (p, m) => buff(m, p.tier, 2 * p.tier) }, T1));
+Bo('b_focus', 'Focus Tabs', 4, 3, 'Next combat', 'Your minions have Kerenzikov for the next combat.', { use: p => bfx(p, 0, 0, ['first']) });
+Bo('b_synth', 'Synthcoke', 5, 3, 'Next combat', k => `Give a minion +${5 * k} Attack for the next combat.`, Object.assign({ use: (p, m) => nx(m, 5 * kOne(p), 0) }, T1));
+Bo('b_rations', 'Gang Rations', 5, 4, 'Permanent', (k, t) => `Give your minions +${t}/+${t}.`, { use: p => p.board.forEach(x => buff(x, p.tier, p.tier)) });
+Bo('b_trauma', 'Trauma Kit', 6, 4, 'Next 3 combats', k => `Give your minions +${k}/+${k} for the next 3 combats.`, { use: p => bfx(p, kOne(p), kOne(p), [], 3) });
+function randomBoostId(p) { return pick(BOOST_LIST.filter(b => b.tier <= p.tier)).id; }
+function boostCost(p, b) { return p && p.boostFree ? 0 : BOOSTS[b.id].cost; }
+function actBuyBoost(p, i) {
+  i = i || 0; const b = (p.shopBoosts || [])[i]; if (!b || p.hand.length >= HAND_MAX) return false;
+  const c = boostCost(p, b); if (p.gold < c) return false;
+  p.gold -= c; p.spent += c; if (c) qProg(p, 'spend', c); if (p.boostFree) p.boostFree = false;
+  p.shopBoosts.splice(i, 1); p.hand.push(b); ev(p, 'bboost', b.id); return true;
+}
+function actUseBoost(p, hIdx, target) {
+  const it = p.hand[hIdx]; if (!it || it.kind !== 'boost') return false;
+  const d = BOOSTS[it.id];
+  if (d.target) { if (!target || !p.board.includes(target)) { if (!p.board.length) return false; target = topBy(p.board, x => x.atk + x.hp); } }
+  p.hand.splice(hIdx, 1); ev(p, 'boost', it.id);
+  d.use(p, target); return true;
+}
+// after a fight, timed Booster effects tick down
+function tickBoosts(p) {
+  for (const m of p.board) if (m.nx) { m.nx.n--; if (m.nx.n <= 0) delete m.nx; }
+  if (p.bfx) { p.bfx.forEach(f => f.n--); p.bfx = p.bfx.filter(f => f.n > 0); }
+  p.halfNext = false;
+}
+
 const topBy = (l, f) => l.length ? l.reduce((a, b) => f(b) > f(a) ? b : a) : null;
 const HACKS = {
   ping: (cs, side) => cs.allies(1 - side).forEach(t => { t.stealth = false; }),
@@ -1122,7 +1179,7 @@ function drawMinion(p) {
   for (const c of cands) { r -= w(c); if (r < 0) { G.pool[c.id]--; const m = makeMinion(c.id); const tb = Math.floor(1.5 * (p.tier - 1)) + (p.hero.id === 'hands' ? 1 : 0) + (anom('an_heatwave') ? p.tier : 0); buff(m, p.tavBuff.a + tb, p.tavBuff.h + tb); return m; } }
   return null;
 }
-function rollOffers(mk) { const r = Math.random(); const n = r < .1 ? 3 : r < .35 ? 2 : 1; return Array.from({ length: n }, mk); }
+function rollOffers(mk) { const r = Math.random(); const n = r < .03 ? 3 : r < .28 ? 2 : 1; return Array.from({ length: n }, mk); }
 function refreshShop(p, extra) {
   for (const m of p.shop) returnToPool(m);
   p.shop = [];
@@ -1130,6 +1187,7 @@ function refreshShop(p, extra) {
   for (let i = 0; i < n; i++) { const m = drawMinion(p); if (m) p.shop.push(m); }
   p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p)));
   p.shopWares = rollOffers(() => makeWare(randomWareId(p)));
+  p.shopBoosts = BOOST_ON() ? rollOffers(() => makeBoost(randomBoostId(p))) : [];
   if (anom('an_sale')) while (p.shopWares.length < 2) p.shopWares.push(makeWare(randomWareId(p)));
   p.frozen = false;
 }
@@ -1290,6 +1348,8 @@ class Combat {
     const c = Object.assign({}, m); c.src = m.uid; c.uid = UID++; c.side = side; c.dead = false; c.ware = (m.ware || []).slice(); c.tware = [];
     c.psycho = !p.isGhost ? isPsycho(m, p) : !!m.psycho;
     const [ea, eh] = engBonus(p, m); c.atk += ea; c.hp += eh;
+    if (m.nx) { c.atk += m.nx.a; c.hp += m.nx.h; for (const k of m.nx.kw) c[k] = true; }
+    for (const f of (p.bfx || [])) { c.atk += f.a; c.hp += f.h; for (const k of f.kw) c[k] = true; }
     if (c.psycho) { c.atk *= psyMult(p, c); if (c.tribe === 'MAE') c.hp *= 4; }
     c.ma = c.atk; c.mx = c.hp;
     return c;
@@ -1502,7 +1562,7 @@ function newGame(humanHeroId, humanName, aiHeroIds, tribes, strategies, diff, an
     const h = HEROES[hid];
     G.players.push({ id: i, name: i === 0 ? (humanName || 'You') : h.name, isAI: i !== 0, hero: h, hp: 40, armor: h.armor, tier: 1, upCost: UPC[2], gold: 0,
       ram: 0, ramCap: 3, ramBonus: 0, hacks: [], engram: { a: 0, h: 0 }, vault: [],
-      board: [], hand: [], shop: [], shopSpells: [], shopWares: [], frozen: false, hpUsed: 0, perks: [], tavBuff: { a: 0, h: 0 }, freeRefresh: 0, nextGold: 0,
+      board: [], hand: [], shop: [], shopSpells: [], shopWares: [], shopBoosts: [], frozen: false, hpUsed: 0, perks: [], tavBuff: { a: 0, h: 0 }, freeRefresh: 0, nextGold: 0,
       spent: 0, arsenal: 0, honor: 0, mutation: 0, hacksCast: 0, ramCarry: 0, maxtacLost: 0, alive: true, lastOpp: null, nextOpp: null, placement: 0, pending: [], hdata: {}, triples: 0, lastSeen: [], heartUsed: false, lastResult: null, stash: 0,
       ai: Object.assign({ lvlBias: rnd(3) - 1, fav: null }, STRATS[(strategies && strategies[i]) || pick(Object.keys(STRATS))]) });
   });
@@ -1533,7 +1593,7 @@ function startTurnFor(p) {
     p.gold = Math.min(10, G.turn + 2) + p.nextGold + (anom('an_rain') ? 1 : 0); p.nextGold = 0;
     if (anom('an_leak') && G.turn > 1) giveSpell(p, randomSpellId(p));
     if (G.turn > 1 && p.tier < MAX_TIER) p.upCost = Math.max(0, p.upCost - 1);
-    p.hpUsed = 0; p.freeRefresh = 0; p.hacks = []; p.boughtThisTurn = false;
+    p.hpUsed = 0; p.freeRefresh = 0; p.hacks = []; p.boughtThisTurn = false; p.boostFree = BOOST_ON();
     if (p.hdata.cd > 0) p.hdata.cd--;
     if (p.winBonus) { p.gold += p.winBonus; p.winBonus = 0; }
     p.spent = 0; p.loaUsed = false; p.hacksTurn = 0;
@@ -1544,7 +1604,7 @@ function startTurnFor(p) {
     for (const pk of p.perks) { const d = PERKS[pk.id]; if (d.sot) d.sot(p); }
     for (const x of p.board.slice()) { const c = CARDS[x.id]; if (c.sot) c.sot(p, x); }
     if (p.hero.power.sot) p.hero.power.sot(p);
-    if (p.frozen) { p.frozen = false; if (!p.shopSpells.length) p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p))); if (!p.shopWares.length) p.shopWares = rollOffers(() => makeWare(randomWareId(p))); }
+    if (p.frozen) { p.frozen = false; if (!p.shopSpells.length) p.shopSpells = rollOffers(() => makeSpell(randomSpellId(p))); if (!p.shopWares.length) p.shopWares = rollOffers(() => makeWare(randomWareId(p))); if (BOOST_ON() && !(p.shopBoosts || []).length) p.shopBoosts = [makeBoost(randomBoostId(p))]; }
     else refreshShop(p);
     if (G.turn === 4 && !p.quest) { const qo = questOffer(p); queue(p, { type: 'quest', opts: qo }); qo.forEach(x => ev(p, 'qoffer', x)); }
     if (G.turn === 6 || G.turn === 9) {
@@ -1607,11 +1667,12 @@ function applyResults(results) {
       p.lastResult = r.winner === -1 ? 'T' : r.winner === s ? 'W' : 'L'; if (r.winner === s) qProg(p, 'win', 1);
       p.lastOppName = o.name;
       if (r.winner === 1 - s) {
-        const d = Math.min(capT, r.dmg); p.lastDmg = d;
+        const d = p.halfNext ? Math.ceil(Math.min(capT, r.dmg) / 2) : Math.min(capT, r.dmg); p.lastDmg = d;
         let n = d; const ar = Math.min(p.armor, n); p.armor -= ar; n -= ar; p.hp -= n;
         if (p.hp <= 0 && (hasPerk(p, 'pk_secondwind') || anom('an_trauma')) && !p.heartUsed) { p.heartUsed = true; p.hp = anom('an_trauma') ? 15 : 1; }
       } else p.lastDmg = 0;
       if (r.winner === s && p.hero.id === 'jackie') p.winBonus = (p.winBonus || 0) + 3;
+      tickBoosts(p);
     }
   }
   for (const p of G.players) p.lastSeen = p.board.map(snap);
@@ -1702,6 +1763,10 @@ function aiPlayHand(p) {
       if (!t) { if (p.hand.every(x => x.kind === 'ware')) break; p.hand.push(p.hand.shift()); continue; }
       actInstall(p, 0, t); continue;
     }
+    if (card.kind === 'boost') {
+      if (BOOSTS[card.id].target && !p.board.length) { if (p.hand.every(x => x.kind === 'boost' || x.kind === 'ware')) break; p.hand.push(p.hand.shift()); continue; }
+      actUseBoost(p, 0, BOOSTS[card.id].target ? topBy(p.board, x => x.atk + x.hp) : null); continue;
+    }
     if (card.kind === 'spell') {
       const s = SPELLS[card.id]; let t = null;
       if (s.target) {
@@ -1753,6 +1818,8 @@ function aiTurn(p) {
     const lvTurn = LEVEL_TURN[p.tier + 1] + p.ai.lvlBias + st.lvl;
     const uc = upgradeCost(p);
     if (p.tier < MAX_TIER && p.gold >= uc && (uc <= 1 || G.turn >= lvTurn || (uc <= 3 && p.gold - uc >= 3)) && !(p.hp < 10 && p.gold - uc < 3 && uc > 0)) { actUpgrade(p); aiResolvePending(p); continue; }
+    // the first Booster each turn is free; later ones only with spare gold
+    if (BOOST_ON() && (p.shopBoosts || []).length && p.hand.length < HAND_MAX && (p.boostFree || p.gold - boostCost(p, p.shopBoosts[0]) >= 3 + (st.hoard ? 2 : 0)) && actBuyBoost(p, 0)) continue;
     // quickhacks use RAM, so buy whenever RAM allows
     const hoarding = st.hoard && p.board.some(x => ['vdb_cache', 'vdb_overflow', 'vdb_coder'].includes(x.id));
     let bought = false;
@@ -1852,7 +1919,7 @@ function aiSearchTurn(p, d) {
   p.ai = (best.prof !== ai0 && Math.random() < cfg.adopt) ? Object.assign({}, best.prof) : ai0;
 }
 
-root.BG = {
+root.BG = { BOOSTS, BOOST_LIST, actBuyBoost, actUseBoost, boostCost, makeBoost, randomBoostId,
   TRIBES, KW, KW_DESC, CARDS, CARD_LIST, SPELLS, SPELL_LIST, PERKS, PERK_LIST, WARE, WARE_LIST, HEROES, HERO_LIST, HAND_MAX, STRATS,
   get G() { return G; }, setG(g) { G = g; }, hooks, newGame, pickTribes, heroChoices, startTurn, endTurnAll, applyResults, alivePlayers, damageCap,
   actRefresh, actFreeze, actUpgrade, actBuy, actBuySpell, actBuyWare, actSell, actPlay, actInstall, actCast, actHeroPower, heroPowerUsable, actPickPerk, actReorder,
