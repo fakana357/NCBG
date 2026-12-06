@@ -1179,7 +1179,7 @@ function drawMinion(p) {
   for (const c of cands) { r -= w(c); if (r < 0) { G.pool[c.id]--; const m = makeMinion(c.id); const tb = Math.floor(1.5 * (p.tier - 1)) + (p.hero.id === 'hands' ? 1 : 0) + (anom('an_heatwave') ? p.tier : 0); buff(m, p.tavBuff.a + tb, p.tavBuff.h + tb); return m; } }
   return null;
 }
-function rollOffers(mk) { const r = Math.random(); const n = r < .03 ? 3 : r < .28 ? 2 : 1; return Array.from({ length: n }, mk); }
+function rollOffers(mk) { return [mk()]; }
 function refreshShop(p, extra) {
   for (const m of p.shop) returnToPool(m);
   p.shop = [];

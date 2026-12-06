@@ -1720,6 +1720,8 @@ html.has-bgfx .screen:not(#menu){background:
 #zoomCard>.card{position:relative!important;margin:0!important;left:0!important;top:0!important;opacity:1!important;cursor:default}
 @keyframes zoomIn{from{transform:scale(.5);opacity:.4}to{transform:scale(1);opacity:1}}
 
+#shop.fit2{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;justify-content:center!important;align-content:center!important;row-gap:10px!important}
+
 /* =====================================================================
    CARD FINISH — material, living art window, glossy stats, tier prestige,
    animated light, holographic golden foil
@@ -3157,7 +3159,7 @@ function drawMinion(p) {
   for (const c of cands) { r -= w(c); if (r < 0) { G.pool[c.id]--; const m = makeMinion(c.id); const tb = Math.floor(1.5 * (p.tier - 1)) + (p.hero.id === 'hands' ? 1 : 0) + (anom('an_heatwave') ? p.tier : 0); buff(m, p.tavBuff.a + tb, p.tavBuff.h + tb); return m; } }
   return null;
 }
-function rollOffers(mk) { const r = Math.random(); const n = r < .03 ? 3 : r < .28 ? 2 : 1; return Array.from({ length: n }, mk); }
+function rollOffers(mk) { return [mk()]; }
 function refreshShop(p, extra) {
   for (const m of p.shop) returnToPool(m);
   p.shop = [];
@@ -4102,15 +4104,31 @@ function sizeTable(spec) {
   // phones: show the whole Tavern at once until a card is tapped
   const shop = $('#shop');
   if (shop && isPortrait() && S.shopFit && phase === 'recruit') {
+    shop.style.paddingLeft = shop.style.paddingRight = '';
     const sp = spec.find(x => x[0] === shop), units = sp ? sp[1] : 0, n = shop.children.length;
     const cs = getComputedStyle(shop), gap = parseFloat(cs.columnGap) || 6;
     const avail = shop.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - gap * Math.max(0, n - 1) - 4;
     const fit = Math.floor(avail / Math.max(1, units));
-    if (fit < cw) { shop.style.setProperty('--cw', fit + 'px'); shop.classList.add('fitrow'); } else shop.classList.remove('fitrow');
-  } else if (shop) shop.classList.remove('fitrow');
+    shop.classList.remove('fit2');
+    if (fit < cw) {
+      const bt = $('#bottom') ? $('#bottom').getBoundingClientRect().top : innerHeight * .75;
+      const availH = bt - shop.getBoundingClientRect().top - (cw * 1.45 + 46) - 16;
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4, ratio = units / Math.max(1, n);
+      let best = fit, bestR = 1;
+      for (let r = 2; r <= 3 && n >= r * 2; r++) {
+        const per = Math.ceil(n / r), fw = Math.floor((shop.clientWidth - padX - gap * (per - 1)) / (per * ratio));
+        const fh = Math.floor((availH - 10 * (r - 1)) / (r * 1.45));
+        const f = Math.min(cw, fw, fh); if (f > best * 1.08) { best = f; bestR = r; }
+      }
+      shop.style.setProperty('--cw', best + 'px'); shop.querySelectorAll('.card').forEach(c => c.style.setProperty('--cw', best + 'px'));
+      shop.classList.add('fitrow'); if (bestR > 1) shop.classList.add('fit2'); shop.dataset.rows = bestR;
+      if (bestR > 1) { const per = Math.ceil(n / bestR), pw = Math.max(0, (shop.clientWidth - (per * best * ratio + gap * (per - 1)) - 6) / 2); shop.style.paddingLeft = shop.style.paddingRight = pw + 'px'; } else shop.style.paddingLeft = shop.style.paddingRight = '';
+    } else { shop.classList.remove('fitrow'); shop.style.paddingLeft = shop.style.paddingRight = ''; }
+  } else if (shop) { shop.classList.remove('fitrow', 'fit2'); shop.style.paddingLeft = shop.style.paddingRight = ''; }
   if (shop && isPortrait() && S.shopFit && phase === 'recruit') requestAnimationFrame(() => {
-    for (let k = 0; k < 4 && shop.scrollWidth > shop.clientWidth + 1; k++) {
-      const f = Math.floor((shop.children[0] ? shop.children[0].offsetWidth : cw) * (shop.clientWidth - 8) / shop.scrollWidth);
+    const rows = () => new Set([...shop.children].map(c => c.offsetTop)).size;
+    for (let k = 0; k < 6 && (shop.scrollWidth > shop.clientWidth + 1 || rows() > (+shop.dataset.rows || 1)); k++) {
+      const f = Math.floor((shop.children[0] ? shop.children[0].offsetWidth : cw) * Math.min(.94, (shop.clientWidth - 8) / shop.scrollWidth));
       shop.style.setProperty('--cw', f + 'px'); shop.querySelectorAll('.card').forEach(c => c.style.setProperty('--cw', f + 'px')); shop.classList.add('fitrow'); void shop.offsetWidth;
     }
     shop.scrollLeft = 0;
