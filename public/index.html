@@ -1716,6 +1716,10 @@ html.has-bgfx .screen:not(#menu){background:
   #bottom>#counters:empty{display:none}
 }
 
+#zoomCard{position:fixed;z-index:9000;pointer-events:none;animation:zoomIn .17s cubic-bezier(.2,.8,.3,1.15) both;filter:drop-shadow(0 18px 30px rgba(0,0,0,.75))}
+#zoomCard>.card{position:relative!important;margin:0!important;left:0!important;top:0!important;opacity:1!important;cursor:default}
+@keyframes zoomIn{from{transform:scale(.5);opacity:.4}to{transform:scale(1);opacity:1}}
+
 /* =====================================================================
    CARD FINISH — material, living art window, glossy stats, tier prestige,
    animated light, holographic golden foil
@@ -1845,12 +1849,12 @@ html.t3d #board{background:
 /* ---------- the card as a 3D object ---------- */
 html.t3d{--dgx:0;--dgy:0}
 html.t3d .card:not(.spell):not(.ware){--rr:calc(var(--cw) * .045);transform-style:preserve-3d;
-  --tx:calc(var(--rx,0) + var(--ix) + var(--dgx));--ty:calc(var(--ry,0) + var(--iy) + var(--dgy));
-  transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg));
+  --t3x:calc(var(--rx,0) + var(--ix) + var(--dgx));--t3y:calc(var(--ry,0) + var(--iy) + var(--dgy));
+  transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--t3x) * 1deg)) rotateY(calc(var(--t3y) * 1deg));
   animation:idle3 7s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -1.6s);
   transition:transform .3s cubic-bezier(.2,.8,.3,1),--l .35s cubic-bezier(.2,.8,.3,1),filter .2s}
 @keyframes idle3{0%{--ix:-2.2;--iy:3}35%{--ix:1.6;--iy:-1.5}70%{--ix:2.4;--iy:2.2}100%{--ix:-1;--iy:-3}}
-html.t3d .card.tilt:not(.spell):not(.ware){--l:44;transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--tx) * 1.35deg)) rotateY(calc(var(--ty) * 1.35deg));transition:transform .08s linear,--l .35s cubic-bezier(.2,.8,.3,1)}
+html.t3d .card.tilt:not(.spell):not(.ware){--l:44;transform:translateZ(calc(var(--l) * 1px)) rotateX(calc(var(--t3x) * 1.35deg)) rotateY(calc(var(--t3y) * 1.35deg));transition:transform .08s linear,--l .35s cubic-bezier(.2,.8,.3,1)}
 html.t3d .row>.card:hover{--l:44}
 html.t3d #hand>.card{--l:4}
 html.t3d #hand>.card:hover{--l:30}
@@ -1866,7 +1870,7 @@ html.t3d .card .cb>.cfx-sheen{display:none!important}
 
 /* shadow on the table: grows and softens as the card rises */
 html.t3d .card:not(.spell):not(.ware)>.c3-shadow{display:block;position:absolute;left:4%;right:4%;top:6%;bottom:-2%;pointer-events:none;
-  transform:translateZ(calc(var(--l) * -1px - 4px)) translate(calc(var(--ty) * -1.2px + var(--l) * .12px),calc(var(--tx) * 1.2px + var(--l) * .35px)) scale(calc(1 + var(--l) * .006));
+  transform:translateZ(calc(var(--l) * -1px - 4px)) translate(calc(var(--t3y) * -1.2px + var(--l) * .12px),calc(var(--t3x) * 1.2px + var(--l) * .35px)) scale(calc(1 + var(--l) * .006));
   background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,.45) 45%,transparent 72%);opacity:calc(1 - var(--l) * .009)}
 
 /* ---------- layered face: every plate floats at its own height ---------- */
@@ -1884,11 +1888,11 @@ html.t3d .card .csg{animation:none!important;transform:none!important;text-shado
 
 /* ---------- light on the plates: specular hot-spot + holographic foil that moves with tilt ---------- */
 html.t3d .card .c3-f{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;mix-blend-mode:color-dodge;
-  --m:max(var(--tx),calc(var(--tx) * -1),var(--ty),calc(var(--ty) * -1));
+  --m:max(var(--t3x),calc(var(--t3x) * -1),var(--t3y),calc(var(--t3y) * -1));
   background:
-    radial-gradient(circle at calc(50% + var(--ty) * 5%) calc(50% - var(--tx) * 9%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
-    linear-gradient(calc(110deg + var(--ty) * 5deg),transparent 18%,rgba(255,0,140,.32) 32%,rgba(255,230,0,.28) 43%,rgba(0,255,190,.28) 54%,rgba(80,120,255,.32) 66%,transparent 80%) calc(50% + var(--ty) * 4%) calc(50% + var(--tx) * 4%)/260% 260%,
-    repeating-linear-gradient(calc(60deg + var(--ty) * 3deg),rgba(255,255,255,.05) 0 2px,transparent 2px 6px);
+    radial-gradient(circle at calc(50% + var(--t3y) * 5%) calc(50% - var(--t3x) * 9%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
+    linear-gradient(calc(110deg + var(--t3y) * 5deg),transparent 18%,rgba(255,0,140,.32) 32%,rgba(255,230,0,.28) 43%,rgba(0,255,190,.28) 54%,rgba(80,120,255,.32) 66%,transparent 80%) calc(50% + var(--t3y) * 4%) calc(50% + var(--t3x) * 4%)/260% 260%,
+    repeating-linear-gradient(calc(60deg + var(--t3y) * 3deg),rgba(255,255,255,.05) 0 2px,transparent 2px 6px);
   opacity:calc(.12 + var(--m) * .045)}
 html.t3d .card.f-ARA .c3-f,html.t3d .card.f-BIO .c3-f{mix-blend-mode:soft-light;opacity:calc(.25 + var(--m) * .05)}
 html.t3d .card.golden .c3-f{opacity:calc(.35 + var(--m) * .05)}
@@ -1897,7 +1901,7 @@ html.t3d .card .ch,html.t3d .card .cx,html.t3d .card .cf{position:relative}
 /* Bodyguard: a steel aegis frame standing behind the card, energy running along its edge */
 html.t3d .card.taunt::before{display:none!important}
 html.t3d .card.taunt>.fx-taunt{display:block!important;inset:-.55em -.55em -.55em!important;border-radius:2px;clip-path:none!important;transform:translateZ(-7px);pointer-events:none;
-  background:conic-gradient(from calc(var(--ty) * 8deg + var(--ra)),#e9eef8,#7b8598 12%,#2b313d 25%,#aeb8cc 38%,#5ef6ff 44%,#aeb8cc 50%,#2b313d 62%,#7b8598 75%,#e9eef8 88%,#7b8598)!important;
+  background:conic-gradient(from calc(var(--t3y) * 8deg + var(--ra)),#e9eef8,#7b8598 12%,#2b313d 25%,#aeb8cc 38%,#5ef6ff 44%,#aeb8cc 50%,#2b313d 62%,#7b8598 75%,#e9eef8 88%,#7b8598)!important;
   padding:.38em;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
   filter:drop-shadow(0 0 .35em rgba(94,246,255,.55));animation:rimRun 6s linear infinite}
 html.t3d .card.taunt>.fx-taunt::before,html.t3d .card.taunt>.fx-taunt::after{display:none!important}
@@ -1960,7 +1964,7 @@ html.t3d .card.qhack:hover>.qt{box-shadow:inset 0 0 0 2px #b6ffd5,0 0 1.2em rgba
 html.t3d .card.boosted .c3-shadow{background:radial-gradient(ellipse at 50% 50%,rgba(182,255,58,.45),rgba(0,0,0,.45) 45%,transparent 72%)}
 html.t3d .card.f-ARA .c3-f,html.t3d .card.f-BIO .c3-f{display:none!important}
 </style></head><body>
-<div id="menu" class="screen hidden"><div class="mpanel"><div class="mlogo"><span class="m1" data-t="NIGHT CITY">NIGHT CITY</span><span class="m2"><i>B</i><i>A</i><i>T</i><i>T</i><i>L</i><i>E</i><i>G</i><i>R</i><i>O</i><i>U</i><i>N</i><i>D</i><i>S</i></span></div><div class="mbtns"><div class="mdiff" id="mDiff"><button data-d="0">NORMAL</button><button data-d="1">HARD</button><button data-d="2">VERY HARD</button></div><button class="mbtn" id="mPlay">PLAY</button><button class="mbtn mini hidden" id="mBots">PLAY WITH BOTS</button><div class="botpanel hidden" id="botPanel"><button class="mbtn" id="mBotGo">START</button></div><button class="mbtn sec" id="mTut">TUTORIAL</button><button class="mbtn sec" id="mLib">LIBRARY</button><button class="mbtn sec" id="mRules">HOW TO PLAY</button></div></div></div>
+<div id="menu" class="screen hidden"><div class="mpanel"><div class="mlogo"><span class="m1" data-t="NIGHT CITY">NIGHT CITY</span><span class="m2"><i>B</i><i>A</i><i>T</i><i>T</i><i>L</i><i>E</i><i>G</i><i>R</i><i>O</i><i>U</i><i>N</i><i>D</i><i>S</i></span></div><div class="mbtns"><div class="mdiff" id="mDiff"><button data-d="0">NORMAL</button><button data-d="1">HARD</button><button data-d="2">VERY HARD</button></div><button class="mbtn" id="mPlay">PLAY</button><div class="on-rooms hidden" id="mRooms"></div><button class="mbtn mini hidden" id="mBots">PLAY WITH BOTS</button><div class="botpanel hidden" id="botPanel"><button class="mbtn" id="mBotGo">START</button></div><button class="mbtn sec" id="mTut">TUTORIAL</button><button class="mbtn sec" id="mLib">LIBRARY</button><button class="mbtn sec" id="mRules">HOW TO PLAY</button></div></div></div>
 <div id="library" class="screen hidden"></div>
 <div id="rules" class="screen hidden"></div>
 <div id="online" class="screen hidden"></div>
@@ -4104,6 +4108,13 @@ function sizeTable(spec) {
     const fit = Math.floor(avail / Math.max(1, units));
     if (fit < cw) { shop.style.setProperty('--cw', fit + 'px'); shop.classList.add('fitrow'); } else shop.classList.remove('fitrow');
   } else if (shop) shop.classList.remove('fitrow');
+  if (shop && isPortrait() && S.shopFit && phase === 'recruit') requestAnimationFrame(() => {
+    for (let k = 0; k < 4 && shop.scrollWidth > shop.clientWidth + 1; k++) {
+      const f = Math.floor((shop.children[0] ? shop.children[0].offsetWidth : cw) * (shop.clientWidth - 8) / shop.scrollWidth);
+      shop.style.setProperty('--cw', f + 'px'); shop.querySelectorAll('.card').forEach(c => c.style.setProperty('--cw', f + 'px')); shop.classList.add('fitrow'); void shop.offsetWidth;
+    }
+    shop.scrollLeft = 0;
+  });
   const hand = $('#hand'); if (hand && phase !== 'hero') { hand.style.setProperty('--cw', cw + 'px'); }
 }
 function sizeRow(row, n, maxW) { const cw = Math.max(48, Math.floor(rowFit(row, n, maxW))); row.style.setProperty('--cw', cw + 'px'); }
@@ -4181,6 +4192,7 @@ function shake(el, strong) { pulse(el, strong ? 'shake2' : 'shake', 450); if (st
 
 // ---------- rendering ----------
 function render() {
+  hideZoom();
   if (!G) return;
   renderLobby();
   if (phase === 'recruit') flipRender(renderRecruit);
@@ -4649,9 +4661,9 @@ function updateTimer() {
   if (phase !== 'recruit') return;
   const left = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
   const waitN = NET.status ? NET.status.humans.filter(h => h.alive && !h.bot && !h.done).length : 0;
-  b.textContent = NET.done ? `WAITING ${waitN} · ${left}` : `END TURN ${left}`;
+  b.textContent = NET.done ? `WAITING ${waitN}` : 'END TURN';
   b.disabled = false; b.classList.toggle('waiting', !!NET.done);
-  if (NET.done) b.dataset.tip = tt('Waiting for other players', 'Click to cancel and keep playing.'); else delete b.dataset.tip; b.classList.toggle('urgent', left <= 10 && !NET.done);
+  if (NET.done) b.dataset.tip = tt('Waiting for other players', 'Click to cancel and keep playing.'); else delete b.dataset.tip; b.classList.remove('urgent');
 }
 function startTimer() {
   clearInterval(S.timerId);
@@ -5067,6 +5079,7 @@ function mainMenu() {
     mb.dataset.tip = tt('Play with bots', 'A game against 7 AI opponents.');
     mb.onclick = () => bp.classList.toggle('hidden');
     $('#mBotGo').onclick = heroSelect;
+    netConnect(); netSend({ t: 'rooms' }); menuRooms();
   }
   try { S.diff = +(localStorage.getItem('ncbg-diff') || 0); } catch (e) { S.diff = S.diff || 0; }
   const DT = ['Bots play their usual strategies.', 'Bots plan each turn: they try many combinations of buys, plays, level-ups and board orders, fight each result against likely opponents, and keep the best. Same rules and luck as you.', 'Bots search much deeper: more plans, more test fights, and they play out the following turn before deciding. They also switch to whatever strategy is working. Same rules and luck as you.'];
@@ -5264,7 +5277,7 @@ function netConnect() {
   try { NET.token = NET.token || sessionStorage.getItem('ncbg-token'); } catch (e) { }
   const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
   NET.ws = ws;
-  ws.onopen = () => { NET.retry = 0; netSend({ t: 'hello', token: NET.token, name: netName() || 'Choom' }); };
+  ws.onopen = () => { NET.retry = 0; netSend({ t: 'hello', token: NET.token, name: netName() || 'Choom' }); netSend({ t: 'rooms' }); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } netMsg(m); };
   ws.onclose = () => { if (NET.ws !== ws) return; NET.ws = null; if (NET.want) { NET.retry = (NET.retry || 0) + 1; setTimeout(netConnect, Math.min(5000, 500 * NET.retry)); onlineView(); } };
 }
@@ -5310,7 +5323,7 @@ function netMsg(m) {
     case 'error': NET.err = m.text; onlineView(); break;
     case 'left': NET.view = 'home'; NET.room = null; onlineView(); break;
     case 'queue': NET.view = 'queue'; NET.queue = m; onlineView(); break;
-    case 'rooms': NET.rooms = m.rooms; if (NET.view === 'home' || !NET.view) onlineView(); break;
+    case 'rooms': NET.rooms = m.rooms; if (NET.view === 'home' || !NET.view) onlineView(); menuRooms(); break;
     case 'chat': chatAdd(m); break;
     case 'picks': NET.picks = m.players; pickStatus(); break;
     case 'status': NET.status = m; if (NET.on && G) { renderLobby(); updateTimer(); waitNote(); } break;
@@ -5472,6 +5485,14 @@ try {
   if (rc) { NET.autoJoin = rc.toUpperCase(); history.replaceState(null, '', location.pathname); setTimeout(() => { if (phase === 'menu') openOnline(); }, 400); }
 } catch (e) { }
 
+function menuRooms() {
+  const el = $('#mRooms'); if (!el) return;
+  const rl = NET.rooms || [], vis = !$('#menu').classList.contains('hidden');
+  el.classList.toggle('hidden', !vis || !rl.length);
+  el.innerHTML = rl.map(r => `<button class="on-room" data-code="${r.code}"><b>${r.code}</b><span>${esc(r.host)}</span><i>${r.count}/8</i></button>`).join('');
+  el.querySelectorAll('.on-room').forEach(b => b.onclick = () => { openOnline(); netSend({ t: 'join', code: b.dataset.code }); });
+}
+
 B.hooks.onEvent = (type, data) => {
   if (type === 'scan' && data === me) setTimeout(() => {
     const o = G.players.find(p => p.id === me.nextOpp) || (G.pairs || []).flat().find(x => x.isGhost);
@@ -5489,6 +5510,30 @@ B.hooks.onEvent = (type, data) => {
 window.addEventListener('resize', () => { if (phase === 'recruit') render(); });
 mainMenu();
 })();
+
+// ---- PC: hovered card shown at 2x ----
+const ZOOM_MQ = matchMedia('(hover:hover) and (pointer:fine)');
+let zoomSrc = null;
+function hideZoom() { zoomSrc = null; const z = document.getElementById('zoomCard'); if (z) z.remove(); }
+function showZoom(c) {
+  hideZoom(); zoomSrc = c;
+  const r = c.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, W = w * 2, H = h * 2, m = 8;
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const left = Math.max(m, Math.min(innerWidth - W - m, cx - W / 2)), top = Math.max(m, Math.min(innerHeight - H - m, cy - H / 2));
+  const z = document.createElement('div'); z.id = 'zoomCard';
+  z.style.cssText = `left:${left}px;top:${top}px;width:${W}px;height:${H}px;transform-origin:${cx - left}px ${cy - top}px`;
+  const k = c.cloneNode(true); k.classList.remove('tilt', 'drag', 'dragging', 'tgt'); k.removeAttribute('data-uid'); k.removeAttribute('data-z');
+  k.style.setProperty('--cw', W + 'px'); k.style.setProperty('--l', '0'); k.style.setProperty('--rx', '0'); k.style.setProperty('--ry', '0');
+  z.appendChild(k); document.body.appendChild(z);
+}
+document.addEventListener('mouseover', e => {
+  if (!ZOOM_MQ.matches || e.buttons) return;
+  const c = e.target.closest && e.target.closest('.card');
+  if (c === zoomSrc) return;
+  if (!c || c.closest('#zoomCard') || document.querySelector('.dragghost')) { hideZoom(); return; }
+  showZoom(c);
+});
+['mousedown', 'wheel', 'scroll', 'keydown', 'blur'].forEach(ev => addEventListener(ev, hideZoom, true));
 </script><script>// ---------- visual layer: background shader, card tilt, hit flashes ----------
 (function () {
   const FX = window.FX = { hit: 0, hitCol: [1, .1, .3] };

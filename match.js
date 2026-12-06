@@ -88,8 +88,8 @@ const pushStates = () => humanPlayers().forEach(p => send(p.seat, stateFor(p)));
 function startRecruit() {
   phase = 'recruit'; done = new Set();
   B.startTurn(true);
-  deadline = Date.now() + turnSeconds(G.turn) * 1000;
-  clearTimeout(timer); timer = setTimeout(resolveTurn, deadline - Date.now());
+  deadline = 0;
+  clearTimeout(timer);
   for (const p of humanPlayers()) send(p.seat, stateFor(p, { t: 'turn' }));
   pushStatus();
   thinkBots();
